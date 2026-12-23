@@ -1,0 +1,185 @@
+{
+ "surum": "22.12.2026",
+ "aciklama": "Yıllık parametreler. Yeni yıl ekleyebilir veya mevcut değerleri düzeltebilirsin. min=brüt asgari ücret, tavan=SGK tavanı, br=[[üst sınır,oran],...], kt=kıdem tavanı [Oca-Haz, Tem-Ara], eng=engelli indirimi [1,2,3. derece], st=durum (R resmî, T hesaplanmış, D önceki değer).",
+ "yillar": {
+  "2025": {
+   "min": 26005.5,
+   "tavan": 195041.25,
+   "dv": 0.00759,
+   "kt": [
+    46655.43,
+    53919.68
+   ],
+   "eng": [
+    9900,
+    5700,
+    2400
+   ],
+   "br": [
+    [
+     158000,
+     0.15
+    ],
+    [
+     330000,
+     0.2
+    ],
+    [
+     800000,
+     0.27
+    ],
+    [
+     4300000,
+     0.35
+    ],
+    [
+     1000000000000,
+     0.4
+    ]
+   ],
+   "st": {
+    "min": "R",
+    "tavan": "R",
+    "br": "R",
+    "eng": "R",
+    "kt": "R",
+    "dv": "R"
+   }
+  },
+  "2026": {
+   "min": 33030,
+   "tavan": 297270,
+   "dv": 0.00759,
+   "kt": [
+    64948.77,
+    73729.87
+   ],
+   "eng": [
+    12000,
+    7000,
+    3000
+   ],
+   "br": [
+    [
+     190000,
+     0.15
+    ],
+    [
+     400000,
+     0.2
+    ],
+    [
+     1500000,
+     0.27
+    ],
+    [
+     5300000,
+     0.35
+    ],
+    [
+     1000000000000,
+     0.4
+    ]
+   ],
+   "st": {
+    "min": "R",
+    "tavan": "R",
+    "br": "R",
+    "eng": "R",
+    "kt": "R",
+    "dv": "R"
+   }
+  },
+  "2027": {
+   "min": 42966,
+   "tavan": 386694,
+   "dv": 0.00759,
+   "kt": [
+    73729.87,
+    73729.87
+   ],
+   "eng": [
+    12000,
+    7000,
+    3000
+   ],
+   "br": [
+    [
+     240000,
+     0.15
+    ],
+    [
+     500000,
+     0.2
+    ],
+    [
+     1900000,
+     0.27
+    ],
+    [
+     6700000,
+     0.35
+    ],
+    [
+     1000000000000,
+     0.4
+    ]
+   ],
+   "st": {
+    "min": "R",
+    "tavan": "T",
+    "br": "T",
+    "eng": "D",
+    "kt": "D",
+    "dv": "R"
+   }
+  }
+ },
+ "bayram": {
+  "2025": {
+   "gun": {
+    "03-30": "Ramazan Bayramı 1. gün",
+    "03-31": "Ramazan Bayramı 2. gün",
+    "04-01": "Ramazan Bayramı 3. gün",
+    "06-06": "Kurban Bayramı 1. gün",
+    "06-07": "Kurban Bayramı 2. gün",
+    "06-08": "Kurban Bayramı 3. gün",
+    "06-09": "Kurban Bayramı 4. gün"
+   },
+   "arife": [
+    "03-29",
+    "06-05"
+   ]
+  },
+  "2026": {
+   "gun": {
+    "03-20": "Ramazan Bayramı 1. gün",
+    "03-21": "Ramazan Bayramı 2. gün",
+    "03-22": "Ramazan Bayramı 3. gün",
+    "05-27": "Kurban Bayramı 1. gün",
+    "05-28": "Kurban Bayramı 2. gün",
+    "05-29": "Kurban Bayramı 3. gün",
+    "05-30": "Kurban Bayramı 4. gün"
+   },
+   "arife": [
+    "03-19",
+    "05-26"
+   ]
+  },
+  "2027": {
+   "gun": {
+    "03-09": "Ramazan Bayramı 1. gün",
+    "03-10": "Ramazan Bayramı 2. gün",
+    "03-11": "Ramazan Bayramı 3. gün",
+    "05-16": "Kurban Bayramı 1. gün",
+    "05-17": "Kurban Bayramı 2. gün",
+    "05-18": "Kurban Bayramı 3. gün",
+    "05-19": "Kurban Bayramı 4. gün"
+   },
+   "arife": [
+    "03-08",
+    "05-15"
+   ]
+  }
+ }
+}

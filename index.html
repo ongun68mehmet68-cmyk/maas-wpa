@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f766e"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Maaş"><title>Maaş Cebimde</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg0:#f3f5fa;--card:#fff;--tx:#17202e;--mu:#667389;--ac:var(--tl,#0f7b6c);--bd:#e1e6ef;--rd:#d6453a;--gr:#168a4c;--bl:#2563eb;--am:#d97706;--on:#fff;--hg:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 58%,#000));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg0:#0e131b;--card:#18202b;--tx:#e9eef5;--mu:#94a1b5;--ac:var(--td,#3cc5b0);--bd:#283241;--rd:#ff7d6e;--gr:#5fd68c;--bl:#6ea0ff;--am:#fbbf24;--on:#06231f;--hg:var(--ac);color-scheme:dark}}
+:root[data-theme="dark"]{--bg0:#0e131b;--card:#18202b;--tx:#e9eef5;--mu:#94a1b5;--ac:var(--td,#3cc5b0);--bd:#283241;--rd:#ff7d6e;--gr:#5fd68c;--bl:#6ea0ff;--am:#fbbf24;--on:#06231f;--hg:var(--ac);color-scheme:dark}
+:root{--bg:color-mix(in srgb,var(--ac) 5%,var(--bg0));--ac2:color-mix(in srgb,var(--ac) 14%,var(--card))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd)}
+header h1{font-size:18px;margin:0;flex:1}
+select,input,textarea,button{font:inherit;color:var(--tx)}
+select,input,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;width:100%;min-width:0}
+header select{width:auto}
+main{padding:12px 14px 96px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:15px}
+.hero{background:var(--ac);color:#fff;border:0}.hero small{opacity:.85}
+.hero .big{font-size:32px;font-weight:700;letter-spacing:-.5px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{color:#06231f}}
+:root[data-theme="dark"] .hero{color:#06231f}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bd)}
+.row:last-child{border:0}.row b{white-space:nowrap}.neg{color:var(--rd)}.pos{color:var(--gr)}.mu{color:var(--mu);font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label{display:block;font-size:12px;color:var(--mu);margin:6px 0 3px}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--ac);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.sec):not(.chip):not(.x){color:#06231f}}
+:root[data-theme="dark"] button:not(.sec):not(.chip):not(.x){color:#06231f}
+button.sec{background:var(--ac2);color:var(--ac)}button.x{background:none;color:var(--rd);padding:4px 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:6px 11px;border-radius:99px;white-space:nowrap;font-weight:500}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav{overflow-x:auto;position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;min-width:58px;background:none;color:var(--mu);border-radius:0;padding:9px 2px;font-size:11px;font-weight:600}
+nav button span{display:block;font-size:19px}nav button.on{color:var(--ac)}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 7px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+td input{padding:4px 6px;width:92px;text-align:right;font-size:12.5px}
+tfoot td{font-weight:700}
+.bar{height:8px;border-radius:4px;background:var(--ac);min-width:2px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.it:last-child{border:0}
+.tag{font-size:11px;background:var(--ac2);color:var(--ac);padding:2px 7px;border-radius:99px}
+.bx{background:var(--ac2);border-radius:10px;padding:8px 6px;text-align:center;min-width:0}
+.bx small{display:block;color:var(--mu);font-size:11px}.bx b{font-size:14px;white-space:nowrap}
+.bx.net{background:var(--ac);color:#fff}.bx.net small{color:inherit;opacity:.85}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bx.net{color:#06231f}}
+:root[data-theme="dark"] .bx.net{color:#06231f}
+.cmp td.neg{color:var(--rd)}.cmp td.pos{color:var(--gr)}.cmp tr.tt td{font-weight:700;border-top:2px solid var(--bd)}
+.it{flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal .wd{text-align:center;font-size:11px;color:var(--mu)}
+.cd{min-height:50px;border-radius:10px;background:var(--bg);border:1px solid var(--bd);padding:4px 2px;display:flex;flex-direction:column;align-items:center;font-weight:600;cursor:pointer;min-width:0}
+.cd b{font-size:10px;color:var(--bg);background:var(--ac);border-radius:6px;padding:1px 4px;margin-top:3px;white-space:nowrap}
+.cd.on{outline:2px solid var(--ac)}.cd.td{border-color:var(--ac)}.cd.e{visibility:hidden}
+.cd.hl span,.cd.sn span{color:var(--rd)}.cd i{font-style:normal;font-size:9px;color:var(--rd);line-height:1}
+@media print{header,nav,.chips,button{display:none!important}body::before{display:none}main{padding:0}}
+details summary{cursor:pointer;font-weight:600;padding:4px 0}
+body::before{background:var(--ac)!important}
+header{background:var(--hg);border-bottom:0;color:var(--on)}header h1{color:var(--on)}
+header select{background:rgba(255,255,255,.22);color:var(--on);border-color:transparent;font-weight:600}header select option{color:#17202e}
+select,input,textarea{padding:11px 12px;font-size:16px}button{min-height:42px}
+.card{border-left:4px solid color-mix(in srgb,var(--ac) 65%,transparent);box-shadow:0 1px 3px rgba(20,30,50,.07)}
+.card h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:8px}
+th,thead th:first-child{background:var(--ac2)}
+.bx.net{background:var(--hg);color:var(--on)}
+.bx.b{background:color-mix(in srgb,var(--bl) 14%,var(--card))}.bx.b b{color:var(--bl)}
+.bx.k{background:color-mix(in srgb,var(--rd) 13%,var(--card))}.bx.k b{color:var(--rd)}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+nav button{font-size:11px}nav button span{font-size:21px}nav button.on{color:var(--ac);background:var(--ac2);border-radius:12px}
+nav{gap:2px;padding:3px 4px}
+#fab{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fb{width:54px;height:54px;border-radius:50%;font-size:26px;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.28);background:var(--hg)}
+.fm{flex-direction:column;gap:6px;align-items:flex-end}.fm button{box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mi{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px}.mi span{font-size:26px}.mi small{color:var(--mu)}
+.lk{display:inline-block;padding:7px 11px;border:1px solid var(--bd);border-radius:99px;margin:3px;color:var(--ac);text-decoration:none;font-weight:600;font-size:13px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tl{aspect-ratio:1/1;border-radius:18px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;cursor:pointer;background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 66%,#000));box-shadow:0 3px 9px rgba(0,0,0,.2);min-width:0;overflow:hidden;user-select:none}
+.tl i{font-style:normal;font-size:32px;line-height:1.1}.tl b{font-size:13.5px;margin-top:6px;line-height:1.15}.tl small{font-size:11.5px;opacity:.93;margin-top:3px;line-height:1.15}
+.tl:active{transform:scale(.95)}.hh{font-size:16px;font-weight:700;margin:8px 2px 9px}
+</style></head><body>
+<header><h1>💰 Maaş Cebimde</h1><select id="yr" onchange="S.year=+this.value;sv();R()"></select></header>
+<main id="v"></main>
+<nav id="nv"></nav><div id="fab"></div>
+<script>
+const MA=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+let DATAV="22.12.2026";
+const ALLR={min:"R",tavan:"R",br:"R",eng:"R",kt:"R",dv:"R"};
+const BASE={
+2025:{min:26005.5,tavan:195041.25,dv:.00759,kt:[46655.43,53919.68],eng:[9900,5700,2400],br:[[158000,.15],[330000,.2],[800000,.27],[4300000,.35],[1e12,.4]],st:Object.assign({},ALLR)},
+2026:{min:33030,tavan:297270,dv:.00759,kt:[64948.77,73729.87],eng:[12000,7000,3000],br:[[190000,.15],[400000,.2],[1500000,.27],[5300000,.35],[1e12,.4]],st:Object.assign({},ALLR)},
+2027:{min:42966,tavan:386694,dv:.00759,kt:[73729.87,73729.87],eng:[12000,7000,3000],br:[[240000,.15],[500000,.2],[1900000,.27],[6700000,.35],[1e12,.4]],st:{min:"R",tavan:"T",br:"T",eng:"D",kt:"D",dv:"R"}}};
+(function(){const ny=new Date().getFullYear();for(let y=2027;y<=ny+1;y++)if(!BASE[y]){const c=JSON.parse(JSON.stringify(BASE[y-1]));c.st={min:"D",tavan:"D",br:"D",eng:"D",kt:"D",dv:"R"};BASE[y]=c}})();
+const DEF={year:2026,m:new Date().getMonth(),tab:0,brut:50000,ov:{},startM:1,status:"normal",matrahDus:0,bolen:225,
+pz:[["Fazla mesai",50],["Hafta tatili",100],["Resmi tatil",100],["Dini bayram",200]],ot:[],ek:[],params:{},hayat:0,hayatO:50,hayatK:false,lv:[],izinH:{},izinD:{},ilk2:true,rpKes:true,gk:0,giris:"",fesih:"isveren",yan:0,ik:{on:true,aralik:3,ilk:3,kat:1,giy:true},zam:[],saglik:0,eng:0,bes:0,besK:true,borc:[],gb:{},pin:"",lastBk:0,at:"bordro",hdn:0,hdi:0,isg:1080,iso:0,dg:{d:"",coklu:false,ond:8,snd:16},gm:"net"};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("maas1")||"{}"))}catch(e){S=Object.assign({},DEF)}
+if(!BASE[S.year])S.year=2026;
+(function(){const o=S.ov||{},n={};for(const k in o){if(/^\d+$/.test(k))n[(S.year||2026)+"-"+k]=o[k];else n[k]=o[k]}S.ov=n;const q=S.params&&S.params[2027];if(q&&q.min==33030){q.min=42966;q.tavan=386694;q.st=q.st||{};q.st.min="R";q.st.tavan="T"}})();
+let editOT=null,pdel=null,editLv=null,selDay=null,pzOpen=false,locked=!!S.pin;
+function addZam(){const p=num($("#zp").value);if(!p)return toast("Zam oranını gir.");S.zam=S.zam||[];S.zam.push({id:Date.now(),y:+$("#zy").value,m:+$("#zm").value,p});S.zam.sort((a,b)=>a.y*12+a.m-b.y*12-b.m);sv();R();toast("Zam eklendi")}
+function chZam(id,v){const z=S.zam.find(x=>x.id==id);if(z){z.p=num(v);sv();R()}}
+function delZam(id){const k="z"+id;if(pdel==k){S.zam=S.zam.filter(x=>x.id!=id);pdel=null;sv();R();return}pdel=k;R();setTimeout(()=>{if(pdel==k){pdel=null;R()}},4000)}
+function chPzN(i,v){const o=S.pz[i][0];S.pz[i][0]=v;S.ot.forEach(r=>{if(r.t==o)r.t=v});sv();R()}
+function chPzP(i,v){S.pz[i][1]=num(v);sv();R()}
+function addPz(){S.pz.push(["Yeni tür",50]);pzOpen=true;sv();R()}
+function delPz(i){if(S.pz.length<2)return toast("En az bir tür kalmalı.");const k="p"+i;if(pdel==k){S.pz.splice(i,1);pdel=null;sv();R();return}pdel=k;R();setTimeout(()=>{if(pdel==k){pdel=null;R()}},4000)}
+function dayCheck(){const n=new Date(),t=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();if(S.last!==t){if(BASE[n.getFullYear()])S.year=n.getFullYear();S.m=n.getMonth();S.last=t;sv()}}
+function toast(t){let e=document.querySelector("#ts");if(!e){e=document.createElement("div");e.id="ts";e.style.cssText="position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:11px 14px;border-radius:12px;z-index:20;text-align:center;font-weight:600";document.body.appendChild(e)}e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2500)}
+function fresh(){try{Object.assign(S,JSON.parse(localStorage.getItem("maas1")||"{}"))}catch(e){}dayCheck();R()}
+function sv(){try{localStorage.setItem("maas1",JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const num=v=>{v=String(v).trim();if(v.includes(","))v=v.replace(/\./g,"").replace(",",".");return parseFloat(v)||0};
+const f=x=>(x||0).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const d2=x=>String(x).replace(".",",");
+function P(y){return S.params[y]||BASE[y]}
+function isDraft(y){const p=P(y),s=p.st;return s?Object.values(s).some(v=>v=="T"||v=="D"):!!p.draft}
+function stU(p,k){p.st=p.st||{};p.st[k]="U"}
+function startOf(){if(S.giris){const gy=+S.giris.slice(0,4);if(gy>S.year)return 13;if(gy==S.year)return +S.giris.slice(5,7);return 1}if(S.startY==null||S.startY==S.year)return S.startM||1;return S.year>S.startY?1:13}
+function tax(p,x){let t=0,pv=0;for(const[l,r]of p.br){if(x>l){t+=(l-pv)*r;pv=l}else{return t+(x-pv)*r}}return t}
+function rateAt(p,x){for(const[l,r]of p.br)if(x<=l)return r;return .4}
+const LV={yillik:"Yıllık izin (ücretli)",mazeret:"Mazeret izni (ücretli)",ucretsiz:"Ücretsiz izin / devamsızlık",hastalik:"Hastalık raporu",kaza:"İş kazası / meslek hastalığı raporu"};
+function zf(m){let x=1;(S.zam||[]).forEach(z=>{if(z.y<S.year||(z.y==S.year&&z.m<=m+1))x*=1+z.p/100});return x}
+function baseZ(m){return S.brut*zf(m)}
+function ovK(m){return S.year+"-"+m}
+function baseOf(m){const v=S.ov[ovK(m)];return v!=null&&v!==""?num(v):baseZ(m)}
+function baseM(m){return baseOf(m)}
+function gkOf(base){const p=P(S.year),x=S.gk>0?S.gk:base/30;return Math.min(Math.max(x,p.min/30),p.tavan/30)}
+function lvSplit(r){const out={};if(r.tip=="hastalik"||r.tip=="kaza"){const d0=Date.parse(r.d+"T00:00:00Z");for(let i=0;i<Math.ceil(r.g||0);i++){const dt=new Date(d0+i*864e5);if(dt.getUTCFullYear()!=S.year)continue;const m=dt.getUTCMonth();const o=out[m]=out[m]||{g:0,s:0,bek:0};o.g++;if(r.tip=="hastalik"&&i<2)o.bek++}}
+else{const y=+r.d.slice(0,4),m=+r.d.slice(5,7)-1;if(y==S.year)out[m]={g:r.g||0,s:r.s||0,bek:0}}return out}
+function recAmt(r){const m=+r.d.slice(5,7)-1,base=baseM(m),dw=base/30,rp=r.tip=="hastalik"||r.tip=="kaza",o={g:r.g||0,s:r.s||0,bek:0,sg:0,kes:0,od:0,gk:0,or:0};
+if(rp){o.bek=r.tip=="hastalik"?Math.min(2,o.g):0;o.sg=o.g-o.bek;o.gk=gkOf(base);o.or=r.td=="yatarak"?.5:2/3;if(S.rpKes){o.od=o.sg*o.gk*o.or;o.kes=(o.g-(S.ilk2?o.bek:0))*dw}}
+else if(r.tip=="ucretsiz")o.kes=o.g*dw+o.s*base/S.bolen;return o}
+function calc(o={}){
+const p=P(S.year),sg=S.status=="sgdp"?{s:.075,i:0}:{s:.14,i:.01};let cum=0,cum2=0,cumHy=0,cm=0,out=[];
+for(let m=0;m<12;m++){
+if(m+1<startOf()){out.push({z:1,brut:0,net:0,base:0,otH:0,otB:0,eb:0,en:0,em:0,sgk:0,iss:0,gv:0,dv:0,ist:0,emp:0,cum,rate:0,matrah:0,hy:0,hv:0,hk:0,ded:0,od:0,dD:0,dH:0,ik:0,bk:0});continue}
+const base=baseOf(m),rt=base/S.bolen;
+let otH=0,otB=0;if(!o.noOT)S.ot.forEach(r=>{if(+r.d.slice(0,4)==S.year&&+r.d.slice(5,7)==m+1){otH+=r.h;otB+=r.h*r.k*(r.sb||rt)}});
+let eb=0,en=0,em=0;if(!o.noEk)S.ek.forEach(it=>{if(it.kap=="ay"&&it.ay!=m+1)return;const ef=eff(it),v=ef*(it.tur=="gelir"?1:-1);
+if(it.etki=="brut")eb+=v;else if(it.etki=="matrah"&&it.tur=="kesinti")em+=ef;else en+=v});
+let bk=0;if(!o.noEk){(S.borc||[]).forEach(b=>{const ix=(S.year*12+m)-(b.y*12+b.m-1);if(ix>=0&&ix<b.n)bk+=b.t});if(S.besK&&S.bes)bk+=S.bes}en-=bk;
+let dD=0,dH=0,od=0;if(!o.noLv)S.lv.forEach(r=>{const x=lvSplit(r)[m];if(!x)return;
+if(r.tip=="ucretsiz"){dD+=x.g;dH+=x.s}
+else if((r.tip=="hastalik"||r.tip=="kaza")&&S.rpKes){dD+=x.g-(S.ilk2?x.bek:0);od+=(x.g-x.bek)*gkOf(base)*(r.td=="yatarak"?.5:2/3)}});
+const ded=Math.min(base,dD*base/30+dH*rt);
+let ik=0;const I=S.ik||{};if(!o.noEk&&!o.noIk&&I.on&&I.aralik>0&&m+1>=I.ilk&&(m+1-I.ilk)%I.aralik==0)ik=base*I.kat;
+const brut=base+otB+eb-ded+ik,sb=Math.min(Math.max(brut,0),p.tavan),sgk=sb*sg.s,iss=sb*sg.i;
+const hpH=o.noHy?0:S.hayat||0,hpS=o.noHy?0:S.saglik||0,hp=hpH+hpS,hy=Math.max(0,Math.min(hpH*(S.hayatO/100)+hpS,.15*Math.max(brut,0),12*p.min-cumHy));cumHy+=hy;
+const engA=o.noEng||!(S.eng>0)?0:((p.eng||BASE[S.year].eng||[0,0,0])[S.eng-1]||0),m0=Math.max(0,brut-sgk-iss-em-S.matrahDus-engA),matrah=Math.max(0,m0-hy),pv=cum,pv2=cum2;cum+=matrah;cum2+=m0;
+const raw=tax(p,cum)-tax(p,pv),mm=p.min*(1-sg.s-sg.i),pc=cm;cm+=mm;const ist=tax(p,cm)-tax(p,pc);
+const gv=Math.max(0,raw-ist),gv2=Math.max(0,tax(p,cum2)-tax(p,pv2)-ist),hv=gv2-gv,hk=S.hayatK?hp:0;
+const dv=Math.max(0,brut-p.min)*p.dv,net=brut-sgk-iss-gv-dv-em+en-hk+od;
+out.push({base,otH,otB,eb,en,em,brut,sgk,iss,gv,dv,ist:Math.min(ist,raw),net,matrah,cum,rate:rateAt(p,cum),emp:sb*.2375+0,hy,hv,hk,ded,od,dD,dH,ik,bk});
+}return out}
+const TOT=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+function resHTML(){
+const a=calc(),r=a[S.m],n0=calc({noOT:1,noEk:1,noHy:1,noLv:1})[S.m],n1=calc({noEk:1,noHy:1,noLv:1})[S.m],n2a=calc({noHy:1,noLv:1,noIk:1})[S.m],n2=calc({noHy:1,noLv:1})[S.m],n3=calc({noHy:1})[S.m],p=P(S.year);
+const kes=r.sgk+r.iss+r.gv+r.dv+r.em,otN=n1.net-n0.net,ekB=r.eb+r.en-r.em,ekN=n2a.net-n1.net,ikN=n2.net-n2a.net,hayN=r.hv-r.hk,lvN=n3.net-n2.net,tb=n0.brut+r.otB+ekB+r.ik-r.ded+r.od;
+const ro=(l,v,c)=>v?`<div class="row"><span>${l}</span><b class="${c||""}">${c=="neg"?"−":c=="pos"?"+":""}${f(Math.abs(v))} ₺</b></div>`:"";
+const rr=(l,v,c)=>`<div class="row"><span>${l}</span><b class="${c||""}">${f(v)} ₺</b></div>`;
+const tr=(l,b,n,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td>${f(b)}</td><td class="neg">${f(b-n)}</td><td class="pos">${f(n)}</td></tr>`;
+const its=S.ek.filter(it=>it.kap=="her"||it.ay==S.m+1).map(it=>ro(esc(it.ad||"—")+(it.birim&&it.birim!="aylik"?" ("+d2(it.mik||0)+(it.birim=="gunluk"?" gün":" saat")+")":""),eff(it),it.tur=="gelir"?"pos":"neg")).join("");
+const prev=r.cum-r.matrah,t1=tax(p,r.cum),t0=tax(p,prev);
+return `<div class="mu" style="margin:0 2px 6px">${MA[S.m]} ${S.year} · yıl içi vergi dilimi %${r.rate*100}</div>
+<div class="g3" style="margin-bottom:12px"><div class="bx b"><small>Brüt</small><b>${f(tb)} ₺</b></div><div class="bx k"><small>Kesintiler</small><b class="neg">${f(tb-r.net)} ₺</b></div><div class="bx net"><small>Net ele geçen</small><b>${f(r.net)} ₺</b></div></div>
+<div class="card sc"><h3>Brüt · kesinti · net</h3><table class="cmp"><thead><tr><th></th><th>Brüt</th><th>Kesinti</th><th>Net</th></tr></thead><tbody>
+${tr("Normal maaş",n0.brut,n0.net)}${tr("Fazla mesai ("+r.otH+" sa)",r.otB,otN)}${tr("Ek gelir/kesinti",ekB,ekN)}${r.ik?tr("İkramiye",r.ik,ikN):""}${r.ded?tr("İşyeri kesintisi (izin/rapor)",-r.ded,lvN-r.od):""}${r.od?tr("SGK rapor ödeneği (devlet)",r.od,r.od):""}${r.hy||r.hk?`<tr><td>Hayat sig. vergi avantajı${r.hk?" − prim":""}</td><td>—</td><td>—</td><td class="${hayN<0?"neg":"pos"}">${f(hayN)}</td></tr>`:""}${tr("Toplam",tb,r.net,"tt")}</tbody></table></div>
+${(S.hayat>0||S.saglik>0)?`<div class="card"><h3>Hayat / sağlık sigortası vergi avantajı</h3>
+<div class="g2"><div class="bx"><small>Matrahtan düşen</small><b>${f(r.hy)} ₺</b></div><div class="bx net"><small>Vergi avantajı (net’e eklendi)</small><b>+${f(r.hv)} ₺</b></div></div>
+<div class="row" style="margin-top:6px"><span>Bulunduğun dilim</span><b>%${r.rate*100}</b></div>
+${rr("Aylık prim (hayat + sağlık)",S.hayat+(S.saglik||0))}${rr("İndirilebilir kısım (%"+S.hayatO+", üst sınır: brüt %15 ve yıllık asgari ücret)",r.hy)}
+<div class="row"><span>Etkin vergi oranı</span><b>${r.hy?"%"+d2(Math.round(r.hv/r.hy*1000)/10):"—"}</b></div>
+${r.hk?rr("Maaştan kesilen prim",r.hk,"neg"):""}
+<div class="row"><b>Yıl toplamı avantaj</b><b class="pos">+${f(TOT(a,"hv"))} ₺</b></div></div>`:""}
+<div class="card"><h3>Saatlik ücret (aylık ÷ ${S.bolen} sa)</h3><div class="g2"><div class="bx"><small>Normal saatlik brüt</small><b>${f(n0.base/S.bolen)} ₺</b></div><div class="bx net"><small>Normal saatlik net</small><b>${f(n0.net/S.bolen)} ₺</b></div></div>
+${r.otH?`<div class="g2" style="margin-top:8px"><div class="bx"><small>Mesai saatlik brüt</small><b>${f(r.otB/r.otH)} ₺</b></div><div class="bx net"><small>Mesai saatlik net</small><b>${f(otN/r.otH)} ₺</b></div></div>`:""}</div>
+<div class="card"><h3>Bordro dökümü</h3>
+${ro("Aylık brüt ücret",r.base)}${ro("Fazla mesai",r.otB,"pos")}${ro("İkramiye",r.ik,"pos")}${its}
+${ro("Çalışılmayan gün/saat ve rapor kesintisi",r.ded,"neg")}<div class="row"><b>Toplam brüt (SGK matrahı)</b><b>${f(r.brut)} ₺</b></div>
+${ro("SGK işçi payı",r.sgk,"neg")}${ro("İşsizlik sigortası",r.iss,"neg")}${ro("Gelir vergisi",r.gv+r.hv,"neg")}${ro("Hayat sigortası vergi avantajı",r.hv,"pos")}${ro("Damga vergisi",r.dv,"neg")}${ro("Hayat sigortası primi (maaştan kesilen)",r.hk,"neg")}${ro("Avans/taksit ve BES kesintisi",r.bk,"neg")}${ro("SGK rapor ödeneği (iş göremezlik)",r.od,"pos")}
+<div class="row"><b>Net ele geçen</b><b class="pos">${f(r.net)} ₺</b></div></div>
+<div class="card"><h3>Gelir vergisi matrahı (kümülatif)</h3>
+${rr("Önceki ay kümülatif matrah",prev)}${r.hy?rr("Bu ay hayat sigortası indirimi (matrahtan düşen)",r.hy,"pos"):""}${rr("Bu ay matrahı (brüt − SGK − işsizlik − indirim)",r.matrah)}${rr("Yeni kümülatif matrah",r.cum)}
+<div class="row"><span>Uygulanan dilim</span><b>%${r.rate*100}</b></div>
+${rr("Bu aya kadar kümülatif vergi",t1)}${rr("Önceki aylar kümülatif vergi",t0)}${rr("Bu ay hesaplanan vergi",t1-t0)}
+${rr("Asgari ücret GV istisnası",r.ist,"pos")}${rr("Ödenecek gelir vergisi",r.gv,"neg")}
+<div class="mu" style="margin-top:6px">Her yıl Ocak’ta matrah sıfırdan başlar; dilimler ve oranlar seçili yılın parametrelerinden alınır.</div></div>
+${S.status=="normal"?`<details class="card"><summary>İşveren maliyeti</summary>${rr("Tahmini toplam maliyet",r.brut+r.emp)}<div class="mu">Fazla mesai saat ücreti: ${f(r.base/S.bolen)} ₺ (brüt ÷ ${S.bolen})</div></details>`:""}`}
+function mchips(){return `<div class="chips">${MA.map((n,i)=>`<button class="chip ${i==S.m?"on":""}" onclick="S.m=${i};sv();R()">${n.slice(0,3)}</button>`).join("")}</div>`}
+function upd(){S.brut=num($("#br").value);$("#bh").value=d2(Math.round(S.brut/S.bolen*100)/100);sv();$("#res").innerHTML=resHTML()}
+function updH(){S.brut=num($("#bh").value)*S.bolen;$("#br").value=d2(Math.round(S.brut*100)/100);sv();$("#res").innerHTML=resHTML()}
+const BR={aylik:"Ayda tek seferlik",gunluk:"Günlük",saatlik:"Saatlik"};
+function eff(it){return it.tutar*(it.birim&&it.birim!="aylik"?(it.mik||0):1)}
+function ekRow(it){const g=it.tur=="gelir",b=it.birim||"aylik",u=b=="gunluk"?"gün":"saat";
+return `<div class="it" style="align-items:flex-start"><div style="flex:1;min-width:140px"><b>${esc(it.ad||"—")}</b> <span class="tag">${it.kap=="her"?"Her ay":MA[it.ay-1]}</span> <span class="tag">${BR[b]}</span>
+<div class="mu">${ETK[it.etki]}</div>${b!="aylik"?`<div class="mu">${f(it.tutar)} ₺ × ${d2(it.mik||0)} ${u} = <b>${f(eff(it))} ₺</b></div>`:""}</div>
+<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:210px"><b class="${g?"pos":"neg"}">${g?"+":"−"}</b><input style="width:88px" inputmode="decimal" value="${d2(it.tutar)}" onchange="chEk(${it.id},this.value)">
+${b!="aylik"?`<span class="mu">×</span><input style="width:62px" inputmode="decimal" value="${d2(it.mik||0)}" onchange="chMik(${it.id},this.value)"><span class="mu">${u}</span>`:""}
+<select style="width:auto;padding:5px" onchange="chBirim(${it.id},this.value)">${Object.entries(BR).map(([k,v])=>`<option value="${k}" ${k==b?"selected":""}>${v}</option>`).join("")}</select><button class="x" onclick="delEk(${it.id})">✕</button></div></div>`}
+function chMik(id,v){const it=S.ek.find(x=>x.id==id);if(it){it.mik=num(v);sv();R()}}
+function chBirim(id,v){const it=S.ek.find(x=>x.id==id);if(it){it.birim=v;if(v!="aylik"&&!it.mik)it.mik=1;sv();R()}}
+function chEk(id,v){const it=S.ek.find(x=>x.id==id);if(it){it.tutar=num(v);sv();R()}}
+function addQ(all){const t=num($("#qa").value),b=$("#qbr").value,q=num($("#qmk").value);if(!t)return toast("Tutar gir.");if(b!="aylik"&&!q)return toast("Gün veya saat miktarını gir.");S.ek.push({id:Date.now(),tur:$("#qt").value,tutar:t,ad:$("#qn").value,etki:$("#qe").value,kap:all?"her":"ay",ay:S.m+1,birim:b,mik:b=="aylik"?1:q});sv();R()}
+function tMaas(){return `${welcome()}${draftBanner()}${nudge()}${mchips()}<div id="res">${resHTML()}</div>
+<div class="card"><h3>Başlangıç brüt maaşı (zam öncesi)</h3><div class="g2"><div><label>Saatlik brüt (₺)</label><input id="bh" inputmode="decimal" value="${d2(Math.round(S.brut/S.bolen*100)/100)}" oninput="updH()"></div>
+<div><label>Aylık brüt (₺)</label><input id="br" inputmode="decimal" value="${d2(S.brut)}" oninput="upd()"></div></div>
+<div class="mu" style="margin-top:6px">İkisinden birini yaz, diğeri otomatik hesaplanır (saatlik × ${S.bolen} sa). Zamlar bu tutarın üzerine uygulanır. ${MA[S.m]} ${S.year} güncel brüt: <b>${f(baseOf(S.m))} ₺</b> (saatlik ${f(baseOf(S.m)/S.bolen)} ₺).</div></div>
+<div class="card" id="zamc"><h3>Brüt maaş zammı</h3><div class="g3"><div><label>Zam oranı (%)</label><input id="zp" inputmode="decimal" placeholder="25"></div><div><label>Başlangıç ayı</label><select id="zm">${MA.map((n,i)=>`<option value="${i+1}" ${i==S.m?"selected":""}>${n}</option>`).join("")}</select></div><div><label>Yıl</label><select id="zy">${Object.keys(BASE).map(y=>`<option ${y==S.year?"selected":""}>${y}</option>`).join("")}</select></div></div>
+<button style="margin-top:8px;width:100%" onclick="addZam()">Zammı ekle</button>
+<div style="margin-top:8px">${(()=>{let fz=1;return (S.zam||[]).map(z=>{fz*=1+z.p/100;return `<div class="it"><div><b>${MA[z.m-1]} ${z.y}</b><div class="mu">Zam sonrası brüt: <b>${f(S.brut*fz)} ₺</b></div></div><div style="display:flex;align-items:center;gap:4px"><span class="mu">%</span><input style="width:80px" inputmode="decimal" value="${d2(z.p)}" onchange="chZam(${z.id},this.value)"><button class="x" onclick="delZam(${z.id})">${pdel=="z"+z.id?"Sil?":"✕"}</button></div></div>`}).join("")||'<div class="mu">Zam girilmedi.</div>'})()}</div>
+<div class="mu" style="margin-top:6px">Zam, seçtiğin ayın maaşından itibaren geçerli olur; birden fazla zam art arda uygulanır. Brüt maaş, mesai saat ücreti, ikramiye, izin/rapor, tazminat ve tüm vergi hesapları yeni brüte göre yeniden hesaplanır.</div>
+<div class="mu" style="margin-top:6px">Belirli aylarda farklı brüt (zam vb.) için “Yıllık” sekmesinden o ayı düzenle.</div></div>
+<div class="card"><h3>Hayat sigortası ve vergi dilimleri</h3><div class="mu">Hayat sigortası primi, vergi indirimi hesabı ve vergi dilimi ayrıntıları “Vergi” sayfasında.</div><button class="sec" style="margin-top:8px;width:100%" onclick="go(5)">Vergi sayfasını aç</button></div>
+<div class="card"><h3>${MA[S.m]} için gelir / kesinti satırı</h3><div class="g2"><select id="qt"><option value="gelir">Gelir (+)</option><option value="kesinti">Kesinti (−)</option></select><input id="qa" inputmode="decimal" placeholder="Tutar ₺ (birim başı)"></div>
+<input id="qn" placeholder="Açıklama (prim, avans, sendika…)" style="margin-top:6px"><div class="g2"><div><label>Birim</label><select id="qbr" onchange="$('#qmk').placeholder=this.value=='gunluk'?'Gün sayısı':this.value=='saatlik'?'Saat sayısı':'—'"><option value="aylik">Ayda tek seferlik</option><option value="gunluk">Günlük (tutar × gün)</option><option value="saatlik">Saatlik (tutar × saat)</option></select></div><div><label>Aylık miktar (gün/saat)</label><input id="qmk" inputmode="decimal" placeholder="—"></div></div><select id="qe" style="margin-top:6px">${Object.entries(ETK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+<div class="g2" style="margin-top:8px"><button onclick="addQ(0)">Sadece bu ay</button><button class="sec" onclick="addQ(1)">Her ay</button></div>
+<div style="margin-top:8px">${S.ek.filter(it=>it.kap=="her"||it.ay==S.m+1).map(ekRow).join("")}</div></div>
+<div class="card" id="nbc"><h3>Netten brüte</h3><div class="g2"><div><label>İstenen net (₺)</label><input id="tn" inputmode="decimal" placeholder="35000"></div>
+<div><label>Ay</label><select id="tm">${MA.map((n,i)=>`<option value="${i}" ${i==S.m?"selected":""}>${n}</option>`).join("")}</select></div></div>
+<button style="margin-top:8px;width:100%" onclick="n2b()">Gereken brütü bul</button><div id="tr" class="mu" style="margin-top:8px"></div></div>`}
+function n2b(){const t=num($("#tn").value),m=+$("#tm").value,sv0=[S.brut,S.ov,S.zam];S.ov={};S.zam=[];let lo=0,hi=1e7;
+for(let i=0;i<60;i++){const mid=(lo+hi)/2;S.brut=mid;const n=calc({noOT:1,noEk:1,noLv:1})[m].net;n<t?lo=mid:hi=mid}
+const b=(lo+hi)/2;[S.brut,S.ov,S.zam]=sv0;$("#tr").innerHTML=t?`${MA[m]} ayında <b>${f(t)} ₺</b> net için gereken brüt: <b>${f(b)} ₺</b>`:""}
+function mv(d){let m=S.m+d,y=S.year;if(m<0){m=11;y--}else if(m>11){m=0;y++}if(!BASE[y])return;S.m=m;S.year=y;selDay=null;editOT=null;sv();R()}
+function pickDay(ds){selDay=ds;editOT=null;pdel=null;R();setTimeout(()=>{const e=document.querySelector("#frm");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest",behavior:"smooth"})},40)}
+function setMk(v){S.mk=v;sv();R()}
+const HF={"01-01":"Yılbaşı","04-23":"23 Nisan Ulusal Egemenlik ve Çocuk Bayramı","05-01":"1 Mayıs Emek ve Dayanışma Günü","05-19":"19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı","07-15":"15 Temmuz Demokrasi ve Milli Birlik Günü","08-30":"30 Ağustos Zafer Bayramı","10-29":"29 Ekim Cumhuriyet Bayramı"};
+const HR=(a,b,n)=>{const o={};for(let i=0;i<b;i++){const d=new Date(Date.UTC(a[0],a[1]-1,a[2]+i));o[String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")]=n+" "+(i+1)+". gün"}return o};
+const HD={2025:Object.assign(HR([2025,3,30],3,"Ramazan Bayramı"),HR([2025,6,6],4,"Kurban Bayramı")),2026:Object.assign(HR([2026,3,20],3,"Ramazan Bayramı"),HR([2026,5,27],4,"Kurban Bayramı")),2027:Object.assign(HR([2027,3,9],3,"Ramazan Bayramı"),HR([2027,5,16],4,"Kurban Bayramı"))};
+const HA={2025:["03-29","06-05"],2026:["03-19","05-26"],2027:["03-08","05-15"]};
+function hol(ds){const y=ds.slice(0,4),md=ds.slice(5);if(HF[md])return{n:HF[md],t:"r"};if(HD[y]&&HD[y][md])return{n:HD[y][md],t:"d"};if(HA[y]&&HA[y].includes(md))return{n:"Arife (öğleden sonra tatil)",t:"y"};if(md=="10-28")return{n:"28 Ekim (öğleden sonra tatil)",t:"y"};return null}
+function autoPz(ds){const h=hol(ds),sun=new Date(Date.UTC(+ds.slice(0,4),+ds.slice(5,7)-1,+ds.slice(8))).getUTCDay()==0;let i=-1;if(h&&h.t=="d")i=S.pz.findIndex(q=>/bayram/i.test(q[0]));else if(h&&h.t=="r")i=S.pz.findIndex(q=>/resmi/i.test(q[0]));else if(sun)i=S.pz.findIndex(q=>/hafta/i.test(q[0]));return i>=0?i:0}
+function vardiya(){const t=s=>{const v=$(s).value;if(!v)return null;const[a,b]=v.split(":").map(Number);return a+b/60};const s=t("#vs"),e=t("#ve");if(s==null||e==null)return toast("Başlangıç ve bitiş saatini seç.");let w=e-s;if(w<=0)w+=24;w-=num($("#vm").value);const ms=Math.max(0,w-(num($("#vn").value)||7.5));$("#oh").value=d2(Math.round(ms*100)/100);toast("Çalışma "+d2(Math.round(w*100)/100)+" sa · mesai "+d2(Math.round(ms*100)/100)+" sa")}
+function tMesai(){const a=calc(),b=calc({noOT:1}),y=S.year,m=S.m,ym=y+"-"+String(m+1).padStart(2,"0"),nd=x=>d2(Math.round(x*100)/100),pc=k=>Math.round((k-1)*10000)/100;
+const n=new Date(),todayS=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+const E=editOT?S.ot.find(x=>x.id==editOT):null;
+let sd=E?E.d:(selDay&&selDay.slice(0,7)==ym?selDay:(todayS.slice(0,7)==ym?todayS:ym+"-01"));
+const ap=autoPz(sd),hh=hol(sd),sun0=new Date(Date.UTC(+sd.slice(0,4),+sd.slice(5,7)-1,+sd.slice(8))).getUTCDay()==0,hn=hh?hh.n:(sun0?"Pazar (hafta tatili)":"");
+const hrs={};S.ot.forEach(r=>{if(r.d.slice(0,7)==ym)hrs[+r.d.slice(8)]=(hrs[+r.d.slice(8)]||0)+r.h});
+const dim=new Date(Date.UTC(y,m+1,0)).getUTCDate(),off=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+let cells=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(x=>`<div class="wd">${x}</div>`).join("")+'<div class="cd e"></div>'.repeat(off);
+for(let d=1;d<=dim;d++){const ds=ym+"-"+String(d).padStart(2,"0"),hx=hol(ds),sn=(off+d-1)%7==6;cells+=`<div class="cd ${ds==sd?"on":""} ${ds==todayS?"td":""} ${hx&&hx.t!="y"?"hl":""} ${sn?"sn":""}" onclick="pickDay('${ds}')"><span>${d}</span>${hx?`<i>${hx.t=="y"?"½":"●"}</i>`:""}${hrs[d]?`<b>${nd(hrs[d])} sa</b>`:""}</div>`}
+const rm=r=>{const mm=+r.d.slice(5,7)-1,hb=r.sb||a[mm].base/S.bolen,bt=r.h*r.k*hb,ra=a[mm].otB?(a[mm].net-b[mm].net)/a[mm].otB:0;return{hb,bt,nt:bt*ra,pc:pc(r.k)}};
+const nm=r=>{if(r.t)return r.t;const q=S.pz.find(x=>Math.abs(x[1]-pc(r.k))<.001);return q?q[0]:"Özel"};
+const recRow=(r,sh)=>{const q=rm(r);return `<div class="it"><div style="flex:1;min-width:120px"><b>${sh?r.d.slice(8)+"."+r.d.slice(5,7)+" · ":""}${nd(r.h)} sa</b> · ${esc(nm(r))} %${d2(q.pc)}<div class="mu">${esc(r.n||"")}</div></div>
+<div class="g2" style="width:180px"><div class="bx"><small>Brüt</small><b>${f(q.bt)}</b></div><div class="bx"><small>Net</small><b class="pos">${f(q.nt)}</b></div></div>
+<span style="display:flex"><button class="x" onclick="editOTf(${r.id})">✎</button><button class="x" onclick="delOT(${r.id})">${pdel==r.id?"Sil?":"✕"}</button></span></div>`};
+const dayRec=S.ot.filter(r=>r.d==sd),dtxt=sd.slice(8)+"."+sd.slice(5,7)+"."+sd.slice(0,4);
+const sc=S.mk||"ay",g={};let T={h:0,b:0,n:0};
+S.ot.forEach(r=>{if(+r.d.slice(0,4)!=y)return;const mm=+r.d.slice(5,7)-1;if(sc=="ay"&&mm!=m)return;const q=rm(r),key=nm(r)+"|"+q.pc,o=g[key]=g[key]||{l:nm(r)+" %"+d2(q.pc),pc:q.pc,h:0,b:0,n:0};o.h+=r.h;o.b+=q.bt;o.n+=q.nt;T.h+=r.h;T.b+=q.bt;T.n+=q.nt});
+const dr=a[m],dp=P(y),dgi=dp.br.findIndex(([l])=>dr.cum<=l),dnb=dp.br[dgi],dnx=dp.br[dgi+1],sgx=S.status=="sgdp"?.075:.15,hbh=dr.base/S.bolen*(1+S.pz[0][1]/100);
+const dilimCard=dr.cum>0&&dnb?`<div class="card"><h3>Vergi dilimi uyarısı</h3><div class="row"><span>${MA[m]} sonu dilimin</span><b>%${dnb[1]*100}</b></div>${dnx?`<div class="row"><span>%${dnx[1]*100} dilimine kalan matrah</span><b>${f(dnb[0]-dr.cum)} ₺</b></div><div class="row"><span>≈ brüt gelir olarak</span><b>${f((dnb[0]-dr.cum)/(1-sgx))} ₺</b></div>`:""}
+<div class="row"><span>1 saat “${esc(S.pz[0][0])}” neti (şimdiki dilim)</span><b class="pos">${f(hbh*(1-sgx-dnb[1]-dp.dv))} ₺</b></div>${dnx?`<div class="row"><span>Üst dilimde 1 saat mesai neti</span><b>${f(hbh*(1-sgx-dnx[1]-dp.dv))} ₺</b></div>`:""}
+<div class="mu">Dilim yükseldikçe aynı mesainin neti düşer; yıl içi kümülatif matrah esas alınır.</div></div>`:"";
+const isFM=r=>{const hx=hol(r.d),sn=new Date(Date.UTC(+r.d.slice(0,4),+r.d.slice(5,7)-1,+r.d.slice(8))).getUTCDay()==0;return !((hx&&hx.t!="y")||sn||/hafta|bayram|resmi/i.test(nm(r)))};
+const fmY=S.ot.filter(r=>+r.d.slice(0,4)==y&&isFM(r)).reduce((s,r)=>s+r.h,0),fmCard=`<div class="card"><h3>Yıllık fazla çalışma sınırı</h3><div class="row"><span>${y} fazla çalışma (tatil/Pazar hariç)</span><b class="${fmY>270?"neg":fmY>240?"":"pos"}">${nd(fmY)} / 270 sa</b></div><div class="bar" style="width:${Math.min(100,fmY/270*100)}%;margin-top:6px;background:${fmY>270?"var(--rd)":fmY>240?"var(--am)":"var(--ac)"}"></div><div class="mu" style="margin-top:6px">İş Kanunu md. 41: fazla çalışma yılda en çok 270 saat. ${fmY>270?"⚠ Sınır aşıldı.":""}</div></div>`;
+const L=Object.values(g).sort((x,z)=>x.pc-z.pc),mrec=S.ot.filter(r=>r.d.slice(0,7)==ym).sort((x,z)=>z.d.localeCompare(x.d));
+return `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><button class="sec" onclick="mv(-1)">‹</button><b style="font-size:16px">${MA[m]} ${y}</b><button class="sec" onclick="mv(1)">›</button></div>
+<div class="cal">${cells}</div><div class="mu" style="margin-top:8px">Bir güne dokun, o gün için mesai ekle veya düzenle. Kırmızı günler Pazar ve resmî tatil/bayramdır (● tatil, ½ yarım gün); yapılan mesai saati günün altında görünür. Bayram tarihleri 2025–2027 için tanımlıdır.</div></div>
+<div class="card" id="frm"><h3>${E?"Mesaiyi düzenle":"Mesai ekle"} · ${dtxt}</h3>${hn?`<div class="mu" style="margin:-4px 0 8px;color:var(--rd)">⚑ ${esc(hn)} — “${esc(S.pz[ap][0])}” oranı önerildi</div>`:""}
+${dayRec.length?`<div style="margin-bottom:8px">${dayRec.map(r=>recRow(r,0)).join("")}</div>`:'<div class="mu" style="margin-bottom:6px">Bu güne kayıtlı mesai yok.</div>'}
+<div class="g2"><div><label>Tarih</label><input id="od" type="date" value="${sd}"></div><div><label>Saat</label><input id="oh" inputmode="decimal" placeholder="2,5" value="${E?d2(E.h):""}"></div></div>
+<details style="margin:6px 0"><summary>Vardiya saatinden hesapla</summary><div class="g3"><div><label>Başlangıç</label><input id="vs" type="time"></div><div><label>Bitiş</label><input id="ve" type="time"></div><div><label>Mola (sa)</label><input id="vm" inputmode="decimal" value="1"></div></div>
+<label>Günlük normal çalışma (sa)</label><input id="vn" inputmode="decimal" value="7,5"><button class="sec" style="margin-top:8px;width:100%" onclick="vardiya()">Mesai saatini hesapla</button></details>
+<label>Mesai türü ve zam oranı (%) — elle yazabilirsin</label><div class="g2"><select id="otp" onchange="$('#ok').value=d2(this.value)">${S.pz.map((q,i)=>`<option value="${q[1]}" ${(E?(E.t?E.t==q[0]:Math.abs(pc(E.k)-q[1])<.001):i==ap)?"selected":""}>${esc(q[0])} %${d2(q[1])}</option>`).join("")}</select>
+<input id="ok" inputmode="decimal" value="${E?d2(pc(E.k)):d2(S.pz[ap][1])}"></div>
+<label>Saatlik brüt ücret (₺) — boşsa maaştan hesaplanır</label><input id="osb" inputmode="decimal" value="${E&&E.sb?d2(E.sb):""}" placeholder="${d2(Math.round(a[m].base/S.bolen*100)/100)}">
+<label>Not (isteğe bağlı)</label><input id="on" placeholder="Dorse yükleme…" value="${E?esc(E.n||""):""}">
+${E?`<div class="g2" style="margin-top:10px"><button onclick="addOT()">Güncelle</button><button class="sec" onclick="editOT=null;R()">İptal</button></div>`:`<button style="margin-top:10px;width:100%" onclick="addOT()">Kaydet</button>`}</div>
+${dilimCard}
+${fmCard}
+<details class="card" ${pzOpen?"open":""} ontoggle="pzOpen=this.open"><summary>Mesai türlerini ve oranlarını düzenle</summary>
+${S.pz.map((q,i)=>`<div style="display:grid;grid-template-columns:1fr 84px auto;gap:6px;align-items:center;margin-top:6px"><input value="${esc(q[0])}" onchange="chPzN(${i},this.value)"><input inputmode="decimal" value="${d2(q[1])}" onchange="chPzP(${i},this.value)"><button class="x" onclick="delPz(${i})">${pdel=="p"+i?"Sil?":"✕"}</button></div>`).join("")}
+<button class="sec" style="margin-top:8px;width:100%" onclick="addPz()">+ Mesai türü ekle</button><div class="mu" style="margin-top:6px">İsim ve zam oranını (%) istediğin gibi yaz; örneğin 37,5. Adı değiştirirsen o türdeki kayıtların adı da güncellenir. Kayıtlı mesailer kaydedildikleri oranla kalır.</div></details>
+<div class="card"><div style="display:flex;gap:6px;margin-bottom:8px"><button class="chip ${sc=="ay"?"on":""}" onclick="setMk('ay')">${MA[m]} ${y}</button><button class="chip ${sc=="yil"?"on":""}" onclick="setMk('yil')">${y} yılı</button></div>
+<div class="g3"><div class="bx"><small>Toplam saat</small><b>${nd(T.h)}</b></div><div class="bx"><small>Toplam brüt</small><b>${f(T.b)} ₺</b></div><div class="bx net"><small>Toplam net</small><b>${f(T.n)} ₺</b></div></div></div>
+${L.length?`<div class="card sc"><h3>Mesai türüne göre</h3><table><thead><tr><th>Mesai türü</th><th>Saat</th><th>Saatlik brüt</th><th>Saatlik net</th><th>Toplam brüt</th><th>Toplam net</th></tr></thead><tbody>
+${L.map(o=>`<tr><td>${esc(o.l)}</td><td>${nd(o.h)}</td><td>${f(o.b/o.h)}</td><td>${f(o.n/o.h)}</td><td>${f(o.b)}</td><td><b>${f(o.n)}</b></td></tr>`).join("")}</tbody>
+<tfoot><tr><td>Toplam</td><td>${nd(T.h)}</td><td>${f(T.b/T.h)}</td><td>${f(T.n/T.h)}</td><td>${f(T.b)}</td><td>${f(T.n)}</td></tr></tfoot></table>
+<div class="mu" style="margin-top:6px">Net tutar, o ayın vergi dilimi ve kesintilerine göre mesainin net maaşa katkısıdır.</div></div>`:'<div class="mu" style="text-align:center;padding:12px">Bu dönemde mesai kaydı yok.</div>'}
+${mrec.length?`<details class="card"><summary>${MA[m]} ayı kayıtları (${mrec.length})</summary>${mrec.map(r=>recRow(r,1)).join("")}</details>`:""}`}
+function addOT(){const h=num($("#oh").value),pz=num($("#ok").value),d=$("#od").value;if(!h||!d)return toast("Tarih ve saat gerekli.");
+const sel=$("#otp"),q=S.pz[sel&&sel.selectedIndex!=null?sel.selectedIndex:0],t=q&&Math.abs(q[1]-pz)<.001?q[0]:"Özel";
+const rec={d,h,k:1+pz/100,sb:num($("#osb").value)||0,n:$("#on").value,t};
+if(editOT){const r=S.ot.find(x=>x.id==editOT);if(r)Object.assign(r,rec);editOT=null;toast("Mesai güncellendi")}else{S.ot.push(Object.assign({id:Date.now()},rec));toast("Mesai kaydedildi")}
+const y=+d.slice(0,4);if(BASE[y])S.year=y;S.m=+d.slice(5,7)-1;selDay=d;sv();R()}
+function editOTf(id){const r=S.ot.find(x=>x.id==id);if(r){editOT=id;selDay=r.d;const y=+r.d.slice(0,4);if(BASE[y])S.year=y;S.m=+r.d.slice(5,7)-1}pdel=null;R();setTimeout(()=>{const e=document.querySelector("#frm");if(e&&e.scrollIntoView)e.scrollIntoView({block:"nearest",behavior:"smooth"})},40)}
+function delOT(id){if(pdel==id){S.ot=S.ot.filter(r=>r.id!=id);pdel=null;if(editOT==id)editOT=null;sv();R();return}pdel=id;R();setTimeout(()=>{if(pdel==id){pdel=null;R()}},4000)}
+const ETK={brut:"Brüte dahil (SGK + vergi)",net:"Net’e ekle/çıkar",matrah:"Vergi matrahından düş + net’ten çıkar (sendika vb.)"};
+function izinStat(){const hak=(S.izinH[S.year]!=null?S.izinH[S.year]:14)+(S.izinD[S.year]||0);let u=0;S.lv.forEach(r=>{if(r.tip=="yillik"&&+r.d.slice(0,4)==S.year)u+=(r.g||0)+(r.s||0)/7.5});return{hak,u,k:hak-u}}
+function tIzin(){const a=calc(),b=calc({noLv:1}),st=izinStat(),EL=editLv?S.lv.find(x=>x.id==editLv):null,td=new Date().toISOString().slice(0,10),yr=S.lv.filter(r=>+r.d.slice(0,4)==S.year).sort((x,y)=>y.d.localeCompare(x.d));
+const nd=x=>d2(Math.round(x*100)/100);let list="";
+const iz=(()=>{if(!S.giris)return `<div class="card"><h3>İzin hakkı (kıdeme göre)</h3><div class="mu">İşe giriş tarihini girince yasal izin hakkın otomatik hesaplanır.</div><button class="sec" style="margin-top:8px;width:100%" onclick="go(6)">Tazminat sekmesinde gir</button></div>`;
+const n=new Date(),ts=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"),ref=S.year==n.getFullYear()?ts:S.year+"-12-31";if(ref<S.giris)return"";
+const{Y,M}=svc(S.giris,ref),sug=Y<1?0:Y<5?14:Y<15?20:26,[gy,gm,gd]=S.giris.split("-").map(Number),dl=Math.ceil((Date.UTC(gy+Y+1,gm-1,gd)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+return `<div class="card"><h3>İzin hakkı (kıdeme göre)</h3><div class="g2"><div class="bx"><small>Kıdem</small><b>${Y} yıl ${M} ay</b></div><div class="bx net"><small>Yasal yıllık izin</small><b>${sug?sug+" gün":"Henüz yok"}</b></div></div>
+<div class="row" style="margin-top:6px"><span>Sonraki kıdem yıl dönümü</span><b>${dl} gün sonra</b></div>${dl<=30?`<div class="mu" style="color:var(--ac)">⚑ Yıl dönümün yaklaşıyor; yeni izin hakkın doğacak.</div>`:""}
+${sug?`<button class="sec" style="margin-top:8px;width:100%" onclick="S.izinH[S.year]=${sug};sv();R()">${S.year} hakkını ${sug} gün yap</button>`:'<div class="mu">1 yılı doldurunca izin hakkı doğar.</div>'}
+<div class="mu" style="margin-top:6px">1–5 yıl: 14, 5–15 yıl: 20, 15+ yıl: 26 gün. 18 yaş altı ve 50 yaş üstü çalışanlar için en az 20 gün; yer altı işlerinde +4 gün gibi özel durumlar ayrıca eklenir.</div></div>`})();
+for(let m=11;m>=0;m--){const g=yr.filter(r=>+r.d.slice(5,7)==m+1);if(!g.length&&!a[m].ded&&!a[m].od)continue;const eff=a[m].net-b[m].net;
+list+=`<div class="card"><h3>${MA[m]}</h3>${a[m].ded||a[m].od?`<div class="g2"><div class="bx"><small>İşyeri kesintisi (brüt)</small><b class="neg">${f(a[m].ded)} ₺</b></div><div class="bx"><small>Net maaş azalışı</small><b class="neg">${f(a[m].od-eff)} ₺</b></div></div>
+<div class="g2" style="margin-top:8px"><div class="bx"><small>SGK ödeneği (devlet)</small><b class="pos">${f(a[m].od)} ₺</b></div><div class="bx net"><small>Toplam net etkisi</small><b>${eff<0?"−":"+"}${f(Math.abs(eff))} ₺</b></div></div>`:""}
+${g.map(r=>{const x=recAmt(r),rp=r.tip=="hastalik"||r.tip=="kaza";return `<div class="it"><div style="flex:1;min-width:140px"><b>${LV[r.tip]}</b> <span class="tag">${r.d.slice(8)}.${r.d.slice(5,7)}</span>
+<div class="mu">${x.g?x.g+" gün":""}${x.s?" "+x.s+" saat":""}${rp?" · "+(r.td=="yatarak"?"yatarak (1/2)":"ayakta (2/3)"):""} ${esc(r.n||"")}</div>
+${rp?`<div class="mu">SGK öder: ${x.sg} gün × ${f(x.gk*x.or)} ₺ = <b class="pos">${f(x.od)} ₺</b>${x.bek?" · ilk "+x.bek+" gün SGK ödemez"+(S.ilk2?" (işveren öder)":""):""}</div><div class="mu">İşyeri keser (brüt): <b class="neg">${f(x.kes)} ₺</b></div>`:r.tip=="ucretsiz"?`<div class="mu">İşyeri keser (brüt): <b class="neg">${f(x.kes)} ₺</b></div>`:`<div class="mu">Ücret kesintisi yok${r.tip=="yillik"?" · izin hakkından düşer":""}</div>`}</div>
+<span style="display:flex"><button class="x" onclick="editLvf(${r.id})">✎</button><button class="x" onclick="delLv(${r.id})">${pdel=="l"+r.id?"Sil?":"✕"}</button></span></div>`}).join("")}</div>`}
+return `${iz}<div class="card"><h3>${S.year} yıllık izin</h3><div class="g3"><div class="bx"><small>Toplam hak</small><b>${nd(st.hak)} gün</b></div><div class="bx"><small>Kullanılan</small><b>${nd(st.u)} gün</b></div><div class="bx net"><small>Kalan</small><b>${nd(st.k)} gün</b></div></div>
+<div class="g2"><div><label>Bu yıl hak (gün)</label><input inputmode="decimal" value="${d2(S.izinH[S.year]!=null?S.izinH[S.year]:14)}" onchange="S.izinH[S.year]=num(this.value);sv();R()"></div>
+<div><label>Devreden izin (gün)</label><input inputmode="decimal" value="${d2(S.izinD[S.year]||0)}" onchange="S.izinD[S.year]=num(this.value);sv();R()"></div></div>
+<div class="mu" style="margin-top:6px">Yasal asgari: 1–5 yıl 14, 5–15 yıl 20, 15+ yıl 26 gün (18 yaş altı/50 yaş üstü en az 20 gün). Yıllık izin kullanıldıkça kalan günden düşer, maaştan kesilmez. Saat girersen 7,5 saat = 1 gün sayılır.</div></div>
+<div class="card"><h3>${EL?"İzin / rapor kaydını düzenle":"İzin / çalışılmayan gün ekle"}</h3><label>Tür</label><select id="lt">${Object.entries(LV).map(([k,v])=>`<option value="${k}" ${EL&&EL.tip==k?"selected":""}>${v}</option>`).join("")}</select>
+<div class="g3"><div><label>Başlangıç</label><input id="ld" type="date" value="${EL?EL.d:td}"></div><div><label>Gün</label><input id="lg" inputmode="decimal" placeholder="0" value="${EL&&EL.g?d2(EL.g):""}"></div><div><label>Saat</label><input id="ls" inputmode="decimal" placeholder="0" value="${EL&&EL.s?d2(EL.s):""}"></div></div>
+<div class="g2"><div><label>Tedavi (rapor için)</label><select id="ltd"><option value="ayakta" ${EL&&EL.td=="ayakta"?"selected":""}>Ayakta (günlük kazancın 2/3’ü)</option><option value="yatarak" ${EL&&EL.td=="yatarak"?"selected":""}>Yatarak (günlük kazancın 1/2’si)</option></select></div><div><label>Not</label><input id="ln" placeholder="isteğe bağlı" value="${EL?esc(EL.n||""):""}"></div></div>
+${EL?`<div class="g2" style="margin-top:10px"><button onclick="addLv()">Güncelle</button><button class="sec" onclick="editLv=null;R()">İptal</button></div>`:`<button style="margin-top:10px;width:100%" onclick="addLv()">Kaydet</button>`}
+<div class="mu" style="margin-top:6px">Rapor için gün sayısını takvim günü olarak gir. Ücretsiz izinde gün ve/veya saat girebilirsin: gün kesintisi brüt ÷ 30, saat kesintisi brüt ÷ ${S.bolen}.</div></div>
+<div class="card"><h3>Rapor kuralları</h3>
+<label><input type="checkbox" style="width:auto" ${S.rpKes?"checked":""} onchange="S.rpKes=this.checked;sv();R()"> İşyeri raporlu günlerin ücretini keser, SGK ödeneği bana yatar</label>
+<label><input type="checkbox" style="width:auto" ${S.ilk2?"checked":""} onchange="S.ilk2=this.checked;sv();R()"> Hastalık raporunun ilk 2 günü işverence ödenir (aylık maaşlı)</label>
+<label>SGK günlük kazancı (₺, isteğe bağlı: son 12 ay prime esas kazanç ÷ prim günü)</label><input inputmode="decimal" value="${S.gk?d2(S.gk):""}" placeholder="${d2(Math.round(gkOf(baseOf(S.m))*100)/100)}" onchange="S.gk=num(this.value);sv();R()">
+<div class="mu" style="margin-top:6px">5510 sayılı Kanun: iş kazası ve meslek hastalığında ödenek raporun 1. gününden, hastalıkta 3. gününden başlar; yatarak tedavide günlük kazancın 1/2’si, ayakta tedavide 2/3’ü ödenir. Günlük kazanç ${f(P(S.year).min/30)} ₺ (alt) – ${f(P(S.year).tavan/30)} ₺ (üst) arasında kalır. Ödenekten gelir vergisi, SGK primi ve damga vergisi kesilmediği için brüt = net kabul edilir. Hastalık için son 1 yılda en az 90 gün prim şartı aranır; son 12 ayda 180 günden az prim bildirilenlerde günlük kazanç alt sınırın 2 katını geçemez (burada uygulanmaz). İş kazasında işveren kusur/rücu hükümleri ayrıca uygulanabilir.</div></div>
+${list||'<div class="mu" style="text-align:center;padding:16px">Henüz izin veya rapor kaydı yok.</div>'}`}
+function addLv(){const g=num($("#lg").value),s=num($("#ls").value),d=$("#ld").value,t=$("#lt").value;if(!d||(!g&&!s))return toast("Tarih ve gün/saat gerekli.");
+const rec={tip:t,d,g,s,td:$("#ltd").value,n:$("#ln").value};
+if(editLv){const r=S.lv.find(x=>x.id==editLv);if(r)Object.assign(r,rec);editLv=null;toast("Kayıt güncellendi")}else S.lv.push(Object.assign({id:Date.now()},rec));
+const y=+d.slice(0,4);if(BASE[y])S.year=y;S.m=+d.slice(5,7)-1;sv();R()}
+function editLvf(id){editLv=id;pdel=null;scrollTo(0,0);R()}
+function delLv(id){if(pdel=="l"+id){S.lv=S.lv.filter(r=>r.id!=id);pdel=null;if(editLv==id)editLv=null;sv();R();return}pdel="l"+id;R();setTimeout(()=>{if(pdel=="l"+id){pdel=null;R()}},4000)}
+function setIk(k,v){S.ik=S.ik||{};S.ik[k]=v;sv();R()}
+function tEk(){const a=calc(),I=S.ik||{on:false,aralik:3,ilk:3,kat:1,giy:true};
+return `<div class="card"><h3>İkramiye</h3><label><input type="checkbox" style="width:auto" ${I.on?"checked":""} onchange="setIk('on',this.checked)"> İkramiye ödemesi var</label>
+<div class="g3"><div><label>Kaç ayda bir</label><input inputmode="decimal" value="${I.aralik}" onchange="setIk('aralik',Math.max(1,Math.round(num(this.value))||3))"></div>
+<div><label>İlk ödeme ayı</label><select onchange="setIk('ilk',+this.value)">${MA.map((n,i)=>`<option value="${i+1}" ${I.ilk==i+1?"selected":""}>${n}</option>`).join("")}</select></div>
+<div><label>Brüt maaşın katı</label><input inputmode="decimal" value="${d2(I.kat)}" onchange="setIk('kat',num(this.value))"></div></div>
+<label><input type="checkbox" style="width:auto" ${I.giy?"checked":""} onchange="setIk('giy',this.checked)"> Kıdem ve ihbar için giydirilmiş ücrete dahil et (aylık ortalaması)</label>
+${I.on?`<div style="margin-top:6px">${a.map((r,i)=>r.ik?`<div class="row"><span>${MA[i]}</span><span>brüt <b>${f(r.ik)} ₺</b> → net <b class="pos">+${f(r.net-calc({noIk:1})[i].net)} ₺</b></span></div>`:"").join("")}</div>`:""}
+<div class="mu" style="margin-top:6px">İkramiye o ayın brüt ücretine eklenir; SGK, gelir vergisi (kümülatif dilim) ve damga vergisi kesilir.</div></div>
+<div class="card"><h3>Ek gelir / kesinti ekle</h3><div class="g2"><div><label>Tür</label><select id="et"><option value="gelir">Ek gelir</option><option value="kesinti">Kesinti</option></select></div>
+<div><label>Tutar (₺ / birim başına)</label><input id="ea" inputmode="decimal"></div></div>
+<label>Ad</label><input id="en" placeholder="Prim, yemek, avans, sendika…">
+<div class="g2"><div><label>Birim</label><select id="ebr" onchange="$('#emk').placeholder=this.value=='gunluk'?'Gün sayısı':this.value=='saatlik'?'Saat sayısı':'—'"><option value="aylik">Ayda tek seferlik</option><option value="gunluk">Günlük (tutar × gün)</option><option value="saatlik">Saatlik (tutar × saat)</option></select></div><div><label>Aylık miktar (gün/saat)</label><input id="emk" inputmode="decimal" placeholder="—"></div></div><label>Nasıl işlensin?</label><select id="ee">${Object.entries(ETK).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+<div class="g2"><div><label>Ne zaman</label><select id="ek" onchange="$('#em').style.display=this.value=='ay'?'':'none'"><option value="her">Her ay</option><option value="ay">Tek ay</option></select></div>
+<div><label>Ay</label><select id="em" style="display:none">${MA.map((n,i)=>`<option value="${i+1}" ${i==S.m?"selected":""}>${n}</option>`).join("")}</select></div></div>
+<button style="margin-top:10px;width:100%" onclick="addEk()">Ekle</button>
+<div class="mu" style="margin-top:6px">Vergisiz yardım (yemek, yol vb.) için “Net’e ekle” seçeneğini kullan.</div></div>
+<div class="card"><h3>Tüm kayıtlar</h3>${S.ek.map(ekRow).join("")||'<div class="mu">Kayıt yok.</div>'}</div>`}
+function addEk(){const t=num($("#ea").value),b=$("#ebr").value,q=num($("#emk").value);if(!t)return toast("Tutar gir.");if(b!="aylik"&&!q)return toast("Gün veya saat miktarını gir.");S.ek.push({id:Date.now(),tur:$("#et").value,tutar:t,ad:$("#en").value,etki:$("#ee").value,kap:$("#ek").value,ay:+$("#em").value,birim:b,mik:b=="aylik"?1:q});sv();R()}
+function delEk(id){S.ek=S.ek.filter(r=>r.id!=id);sv();R()}
+function tYil(){const a=calc(),mx=Math.max(...a.map(x=>x.net),1);
+return `<div class="card"><h3>${S.year} yıllık özet</h3><div class="row"><span>Toplam brüt</span><b>${f(TOT(a,"brut"))} ₺</b></div>
+<div class="row"><span>Toplam gelir vergisi</span><b class="neg">${f(TOT(a,"gv"))} ₺</b></div><div class="row"><span>Toplam SGK + işsizlik</span><b class="neg">${f(TOT(a,"sgk")+TOT(a,"iss"))} ₺</b></div>
+<div class="row"><span>Toplam damga</span><b class="neg">${f(TOT(a,"dv"))} ₺</b></div><div class="row"><span>Hayat sigortası vergi avantajı</span><b class="pos">+${f(TOT(a,"hv"))} ₺</b></div>${TOT(a,"ik")?`<div class="row"><span>Toplam ikramiye (brüt)</span><b class="pos">+${f(TOT(a,"ik"))} ₺</b></div>`:""}${TOT(a,"ded")?`<div class="row"><span>İzin/rapor işyeri kesintisi (brüt)</span><b class="neg">−${f(TOT(a,"ded"))} ₺</b></div>`:""}${TOT(a,"od")?`<div class="row"><span>SGK rapor ödeneği</span><b class="pos">+${f(TOT(a,"od"))} ₺</b></div>`:""}<div class="row"><b>Toplam net</b><b class="pos">${f(TOT(a,"net"))} ₺</b></div>
+<div class="row"><span>Aylık ortalama net</span><b>${f(TOT(a,"net")/Math.max(1,12-startOf()+1))} ₺</b></div></div>
+<div class="card sc"><h3>Aylık tablo</h3><table><thead><tr><th>Ay</th><th>Brüt (düzenle)</th><th>Saatlik brüt</th><th>Saatlik net</th><th>Mesai</th><th>İkramiye</th><th>İzin kes.</th><th>SGK ödenek</th><th>SGK</th><th>GV</th><th>Damga</th><th>HS avantajı</th><th>Net</th><th>Matrah</th><th>Küm. matrah</th><th>Dilim</th></tr></thead><tbody>
+${a.map((r,i)=>`<tr><td onclick="S.m=${i};S.tab=0;sv();R()">${MA[i]}</td><td><input inputmode="decimal" value="${S.ov[ovK(i)]!=null&&S.ov[ovK(i)]!==""?d2(S.ov[ovK(i)]):""}" placeholder="${d2(Math.round(baseZ(i)*100)/100)}" onchange="S.ov[ovK(${i})]=this.value===''?null:num(this.value);sv();R()"></td><td>${f(r.base/S.bolen)}</td><td>${f(r.net/S.bolen)}</td>
+<td>${f(r.otB)}</td><td>${f(r.ik)}</td><td>${f(r.ded)}</td><td>${f(r.od)}</td><td>${f(r.sgk+r.iss)}</td><td>${f(r.gv)}</td><td>${f(r.dv)}</td><td>${f(r.hv)}</td><td><b>${f(r.net)}</b></td><td>${f(r.matrah)}</td><td>${f(r.cum)}</td><td>%${r.rate*100}</td></tr>`).join("")}</tbody>
+<tfoot><tr><td>Toplam</td><td>${f(TOT(a,"base"))}</td><td></td><td></td><td>${f(TOT(a,"otB"))}</td><td>${f(TOT(a,"ik"))}</td><td>${f(TOT(a,"ded"))}</td><td>${f(TOT(a,"od"))}</td><td>${f(TOT(a,"sgk")+TOT(a,"iss"))}</td><td>${f(TOT(a,"gv"))}</td><td>${f(TOT(a,"dv"))}</td><td>${f(TOT(a,"hv"))}</td><td>${f(TOT(a,"net"))}</td><td>${f(TOT(a,"matrah"))}</td><td></td><td></td></tr></tfoot></table>
+<div class="mu" style="margin-top:6px">Brüt hücresini boş bırakırsan varsayılan brüt kullanılır.</div></div>
+<div class="card"><h3>Aylık net</h3>${a.map((r,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span class="mu" style="width:30px">${MA[i].slice(0,3)}</span><div class="bar" style="width:${r.net/mx*100*.62}%"></div><span class="mu">${f(r.net)}</span></div>`).join("")}</div>`}
+const FT={isveren:{n:"İşveren feshi (haksız / geçerli neden yok)",kid:1,ihb:1},istifa:{n:"İşçinin istifası",kid:0,ihb:0},hakli:{n:"İşçinin haklı feshi (ücret ödenmemesi vb.)",kid:1,ihb:0},emekli:{n:"Emeklilik / yaşlılık aylığı için ayrılma",kid:1,ihb:0},askerlik:{n:"Askerlik nedeniyle",kid:1,ihb:0},evlilik:{n:"Kadın işçi evlilik (1 yıl içinde)",kid:1,ihb:0},hakliisv:{n:"İşverenin haklı feshi (ahlak ve iyi niyet)",kid:0,ihb:0}};
+function svc(gs,fe){const[y1,m1,d1]=gs.split("-").map(Number),e=new Date(Date.parse(fe+"T00:00:00Z")+864e5),y2=e.getUTCFullYear(),m2=e.getUTCMonth()+1,dd=e.getUTCDate();let Y=y2-y1,M=m2-m1,D=dd-d1;if(D<0){M--;D+=new Date(Date.UTC(y2,m2-1,0)).getUTCDate()}if(M<0){Y--;M+=12}return{Y,M,D}}
+function izinKalan(m){const hak=(S.izinH[S.year]!=null?S.izinH[S.year]:14)+(S.izinD[S.year]||0);let u=0;S.lv.forEach(r=>{if(r.tip=="yillik"&&+r.d.slice(0,4)==S.year&&+r.d.slice(5,7)-1<=m)u+=(r.g||0)+(r.s||0)/7.5});return Math.max(0,hak-u)}
+function tazCalc(m,a){const r=a[m];if(!S.giris||r.z)return null;const ld=new Date(Date.UTC(S.year,m+1,0)).getUTCDate(),fe=S.year+"-"+String(m+1).padStart(2,"0")+"-"+String(ld).padStart(2,"0");if(fe<S.giris)return null;
+const p=P(S.year),ft=FT[S.fesih],{Y,M,D}=svc(S.giris,fe),tm=Y*12+M,gb=r.base+(S.yan||0)+(S.ik&&S.ik.on&&S.ik.giy&&S.ik.aralik>0?S.ik.kat*r.base/S.ik.aralik:0),kt=(p.kt||BASE[S.year].kt)[m<6?0:1]||1e12,sg=S.status=="sgdp"?{s:.075,i:0}:{s:.14,i:.01};
+const z={fe:fe.slice(8)+"."+fe.slice(5,7)+"."+fe.slice(0,4),Y,M,D,tm,gb,kt,ft,r,kidOk:!!(ft.kid&&Y>=1),kb:0,kd:0,kn:0,ihW:tm<6?2:tm<18?4:(tm<36||(tm==36&&D==0))?6:8,ihg:0,ihGv:0,ihDv:0,ihn:0,kal:izinKalan(m)};
+if(z.kidOk){const ub=Math.min(gb,kt);z.kb=ub*Y+ub/12*M+ub/365*D;z.kd=z.kb*p.dv;z.kn=z.kb-z.kd}
+if(ft.ihb){z.ihg=gb/30*z.ihW*7;z.ihGv=tax(p,r.cum+z.ihg)-tax(p,r.cum);z.ihDv=z.ihg*p.dv;z.ihn=z.ihg-z.ihGv-z.ihDv}
+z.izb=gb/30*z.kal;const sb=Math.min(z.izb,Math.max(0,p.tavan-r.brut)),sk=sb*(sg.s+sg.i),b0=r.cum+z.ihg;z.sk=sk;z.izGv=Math.max(0,tax(p,b0+z.izb-sk)-tax(p,b0));z.izDv=z.izb*p.dv;z.izn=z.izb-sk-z.izGv-z.izDv;
+z.rate=rateAt(p,r.cum+z.ihg);z.tb=z.kb+z.ihg+z.izb;z.tn=z.kn+z.ihn+z.izn;return z}
+function tTaz(){const a=calc(),rows=a.map((r,m)=>tazCalc(m,a)),z=rows[S.m];
+const set=`<div class="card"><h3>İşten ayrılış bilgileri</h3><div class="g2"><div><label>İşe giriş tarihi</label><input type="date" value="${S.giris||""}" onchange="S.giris=this.value;sv();R()"></div>
+<div><label>Aylık yan haklar (₺ brüt)</label><input inputmode="decimal" value="${S.yan?d2(S.yan):""}" placeholder="yemek, yol, prim ort." onchange="S.yan=num(this.value);sv();R()"></div></div>
+<label>Ayrılış nedeni</label><select onchange="S.fesih=this.value;sv();R()">${Object.entries(FT).map(([k,v])=>`<option value="${k}" ${k==S.fesih?"selected":""}>${v.n}</option>`).join("")}</select>
+<div class="mu" style="margin-top:6px">Her ay için “o ayın son günü ayrılırsam” durumu hesaplanır. Giydirilmiş brüt = aylık brüt + yan haklar (yemek, yol, düzenli prim vb.).</div></div>`;
+if(!S.giris)return set+'<div class="mu" style="text-align:center;padding:16px">Tazminat hesabı için işe giriş tarihini gir.</div>';
+const rr=(l,v,c)=>`<div class="row"><span>${l}</span><b class="${c||""}">${v}</b></div>`,tw=(l,b,k,n)=>`<tr><td>${l}</td><td>${f(b)}</td><td class="neg">${f(k)}</td><td class="pos">${f(n)}</td></tr>`;
+let det;
+if(!z)det='<div class="mu" style="padding:8px">Bu ay işe girişten önce veya çalışma dışı.</div>';
+else{const ft=z.ft;det=`<div class="mu" style="margin:0 2px 6px">${z.fe} tarihinde ayrılırsam · hizmet süresi ${z.Y} yıl ${z.M} ay ${z.D} gün</div>
+<div class="g3" style="margin-bottom:8px"><div class="bx"><small>Kıdem (net)</small><b>${f(z.kn)}</b></div><div class="bx"><small>İhbar (net)</small><b>${f(z.ihn)}</b></div><div class="bx"><small>İzin ücreti (net)</small><b>${f(z.izn)}</b></div></div>
+<div class="bx net" style="margin-bottom:12px"><small>Toplam net tazminat ve alacak</small><b style="font-size:20px">${f(z.tn)} ₺</b></div>
+<div class="card sc"><h3>Brüt · kesinti · net</h3><table class="cmp"><thead><tr><th></th><th>Brüt</th><th>Kesinti</th><th>Net</th></tr></thead><tbody>${tw("Kıdem tazminatı",z.kb,z.kd,z.kn)}${tw("İhbar tazminatı",z.ihg,z.ihGv+z.ihDv,z.ihn)}${tw("Kullanılmamış izin ücreti",z.izb,z.izb-z.izn,z.izn)}
+<tr class="tt"><td>Toplam</td><td>${f(z.tb)}</td><td class="neg">${f(z.tb-z.tn)}</td><td class="pos">${f(z.tn)}</td></tr></tbody></table></div>
+<div class="card"><h3>Hesap ayrıntısı</h3>${rr("Giydirilmiş brüt ücret",f(z.gb)+" ₺")}${rr("Kıdem tazminatı tavanı (dönem)",f(z.kt)+" ₺"+(z.gb>z.kt?" · tavan uygulandı":""))}
+${rr("Kıdem hakkı",z.kidOk?"Var":(!ft.kid?"Yok (ayrılış nedeni)":"Yok (1 yıldan az)"),z.kidOk?"pos":"neg")}${z.kidOk?rr("Kıdem formülü",f(Math.min(z.gb,z.kt))+" × "+z.Y+" yıl + "+z.M+" ay + "+z.D+" gün"):""}
+${rr("İhbar hakkı",ft.ihb?"Var · "+z.ihW+" hafta ("+z.ihW*7+" gün)":"Yok",ft.ihb?"pos":"neg")}${ft.ihb?rr("İhbar gelir vergisi dilimi","%"+z.rate*100)+rr("İhbar gelir vergisi",f(z.ihGv)+" ₺","neg"):""}
+${rr("Kalan yıllık izin",d2(Math.round(z.kal*100)/100)+" gün")}${z.izb?rr("İzin ücreti kesintileri (SGK + vergi)",f(z.sk+z.izGv+z.izDv)+" ₺","neg"):""}${rr("O ayın normal net maaşı (ayrıca ödenir)",f(z.r.net)+" ₺")}
+<div class="mu" style="margin-top:6px">Kıdem: yalnızca damga vergisi (binde 7,59) kesilir. İhbar: kümülatif matraha göre gelir vergisi + damga. İzin ücreti: SGK, gelir ve damga vergisi. Kıdem ve ihbarda SGK primi yoktur. Bu ayki izin kullanımına göre kalan izin düşülür.</div></div>
+${ft.ihb&&z.tm>=6?`<details class="card"><summary>Dava sonucu doğabilecek diğer tazminatlar (bilgi)</summary>
+${rr("İşe iade tazminatı (4–8 aylık brüt)",f(4*z.gb)+" – "+f(8*z.gb)+" ₺")}${rr("Boşta geçen süre ücreti (en çok 4 ay)",f(4*z.gb)+" ₺")}${rr("Kötü niyet tazminatı (ihbar ücretinin 3 katı)",f(3*z.ihg)+" ₺")}
+<div class="mu" style="margin-top:6px">İşe iade tazminatı: işyerinde 30+ işçi ve en az 6 ay kıdem şartıyla, işe iade davası kazanılıp işçi işe başlatılmazsa doğar. Tutarlar brüttür ve mahkeme kararına bağlıdır.</div></details>`:""}`}
+const yt=`<div class="card sc"><h3>${S.year} aylık tazminat tablosu (net)</h3><table><thead><tr><th>Ay</th><th>Hizmet</th><th>Kıdem</th><th>İhbar</th><th>İzin</th><th>Toplam</th></tr></thead><tbody>
+${rows.map((q,m)=>q?`<tr onclick="S.m=${m};sv();R()" style="${m==S.m?"background:var(--ac2)":""}"><td>${MA[m]}</td><td>${q.Y}y ${q.M}a ${q.D}g</td><td>${f(q.kn)}</td><td>${f(q.ihn)}</td><td>${f(q.izn)}</td><td><b>${f(q.tn)}</b></td></tr>`:`<tr><td>${MA[m]}</td><td colspan="5">—</td></tr>`).join("")}</tbody></table></div>`;
+return set+mchips()+det+yt}
+function go(i){S.tab=i;sv();R();scrollTo(0,0)}
+function tVergi(){const a=calc(),p=P(S.year),r=a[S.m],I=(S.hayat||0)+(S.saglik||0);
+const HC=`<div class="card" id="hsc"><h3>Hayat sigortası</h3><div class="g2"><div><label>Aylık prim (₺)</label><input inputmode="decimal" value="${S.hayat?d2(S.hayat):""}" placeholder="0" onchange="S.hayat=num(this.value);sv();R()"></div>
+<div><label>İndirilebilir oran</label><select onchange="S.hayatO=+this.value;sv();R()"><option value="50" ${S.hayatO==50?"selected":""}>Hayat sigortası %50</option><option value="100" ${S.hayatO==100?"selected":""}>Ölüm/kaza/sağlık (şahıs) %100</option></select></div></div>
+<label>Özel sağlık sigortası primi (aylık ₺, %100 indirilir)</label><input inputmode="decimal" value="${S.saglik?d2(S.saglik):""}" placeholder="0" onchange="S.saglik=num(this.value);sv();R()">
+<label>Prim nasıl ödeniyor?</label><select onchange="S.hayatK=this.value=='1';sv();R()"><option value="0" ${S.hayatK?"":"selected"}>Ayrıca ödüyorum (maaştan düşme)</option><option value="1" ${S.hayatK?"selected":""}>Maaştan kesiliyor</option></select>
+<div class="mu" style="margin-top:6px">Prim, o ay brüt ücretin %15’ini ve yıllık brüt asgari ücreti aşmayacak şekilde gelir vergisi matrahından düşer; avantaj bulunduğun dilimin oranıyla hesaplanır. Poliçe belgesini işverene vermen gerekir; bordroda indirilen prim beyannamede tekrar düşülemez.</div></div>`;
+let pv=0;const brs=p.br.map(([l,rt],i)=>{const lo=pv;pv=l;return{i:i+1,lo,l,rt,t:i<p.br.length-1?tax(p,l):null}});
+const first=a.find(x=>!x.z)||a[0],fm=a.findIndex(x=>!x.z&&x.rate>first.rate),nb=brs.find(b=>r.cum<=b.l),rem=nb&&nb.t!=null?nb.l-r.cum:null;
+const bt=`<div class="card sc"><h3>${S.year} ücret gelir vergisi dilimleri</h3><table><thead><tr><th>Dilim</th><th>Kümülatif matrah</th><th>Oran</th><th>Dilim sonu toplam vergi</th></tr></thead><tbody>
+${brs.map(b=>`<tr style="${(r.cum>b.lo||b.i==1)&&r.cum<=b.l?"background:var(--ac2)":""}"><td>${b.i}</td><td>${b.l>=1e11?f(b.lo)+" ve üzeri":f(b.lo)+" – "+f(b.l)}</td><td>%${b.rt*100}</td><td>${b.t==null?"—":f(b.t)}</td></tr>`).join("")}</tbody></table>
+<div class="mu" style="margin-top:6px">Vurgulu satır ${MA[S.m]} sonu itibarıyla bulunduğun dilimdir. Matrah yıl başından itibaren kümülatif toplanır, her yıl Ocak’ta sıfırlanır.</div></div>`;
+const pos=`<div class="card"><h3>${MA[S.m]} sonu durumun</h3><div class="g3"><div class="bx"><small>Kümülatif matrah</small><b>${f(r.cum)}</b></div><div class="bx net"><small>Dilim</small><b>%${r.rate*100}</b></div><div class="bx"><small>Sonraki dilime kalan</small><b>${rem==null?"—":f(rem)}</b></div></div>
+<div class="row" style="margin-top:6px"><span>Bu ay gelir vergisi matrahı</span><b>${f(r.matrah)} ₺</b></div><div class="row"><span>Bu ay hesaplanan vergi</span><b>${f(r.gv+r.ist)} ₺</b></div><div class="row"><span>Asgari ücret istisnası</span><b class="pos">−${f(r.ist)} ₺</b></div><div class="row"><span>Ödenecek gelir vergisi</span><b class="neg">${f(r.gv)} ₺</b></div>
+<div class="row"><span>Yıl sonu tahmini dilim</span><b>%${a[11].rate*100}</b></div>${fm>0?`<div class="row"><span>Üst dilime geçiş ayı</span><b>${MA[fm]} (%${a[fm].rate*100})</b></div>`:""}</div>`;
+const mt=`<div class="card sc"><h3>Aylık vergi tablosu</h3><table><thead><tr><th>Ay</th><th>Matrah</th><th>Küm. matrah</th><th>Dilim</th><th>Hesaplanan</th><th>İstisna</th><th>Ödenecek</th></tr></thead><tbody>
+${a.map((x,i)=>`<tr onclick="S.m=${i};sv();R()" style="${i==S.m?"background:var(--ac2)":""}"><td>${MA[i]}</td><td>${f(x.matrah)}</td><td>${f(x.cum)}</td><td>%${x.rate*100}</td><td>${f(x.gv+x.ist)}</td><td>${f(x.ist)}</td><td><b>${f(x.gv)}</b></td></tr>`).join("")}</tbody>
+<tfoot><tr><td>Toplam</td><td>${f(TOT(a,"matrah"))}</td><td></td><td></td><td>${f(TOT(a,"gv")+TOT(a,"ist"))}</td><td>${f(TOT(a,"ist"))}</td><td>${f(TOT(a,"gv"))}</td></tr></tfoot></table></div>`;
+const ims=p.min*.85,ist12=[];for(let m=0;m<12;m++)ist12.push(tax(p,(m+1)*ims)-tax(p,m*ims));
+const kt=p.kt||BASE[S.year].kt,rr=(l,v)=>`<div class="row"><span>${l}</span><b>${v}</b></div>`;
+const info=`<div class="card"><h3>${S.year} detay bilgiler</h3>${rr("Brüt asgari ücret",f(p.min)+" ₺")}${rr("Net asgari ücret",f(p.min*.85)+" ₺")}${rr("SGK prim tabanı (aylık / günlük)",f(p.min)+" / "+f(p.min/30)+" ₺")}${rr("SGK prim tavanı (aylık / günlük)",f(p.tavan)+" / "+f(p.tavan/30)+" ₺")}
+${rr("SGK işçi payı / işsizlik","%14 / %1")}${rr("İşveren SGK / işsizlik","%21,75 / %2")}${rr("Damga vergisi","%"+d2(Math.round(p.dv*100000)/1000))}${rr("Aylık damga vergisi istisnası",f(p.min*p.dv)+" ₺")}
+${rr("Hayat sigortası yıllık indirim sınırı (12 × brüt asgari)",f(12*p.min)+" ₺")}${rr("Kıdem tazminatı tavanı Oca–Haz",f(kt[0])+" ₺")}${rr("Kıdem tazminatı tavanı Tem–Ara",f(kt[1])+" ₺")}
+<details style="margin-top:6px"><summary>Aylık asgari ücret gelir vergisi istisnası</summary>${ist12.map((x,i)=>rr(MA[i],f(x)+" ₺")).join("")}<div class="mu">Asgari ücrete isabet eden gelir vergisi, kümülatif dilime göre her ay tüm çalışanların hesaplanan vergisinden düşülür.</div></details>
+<div class="mu" style="margin-top:6px">Değerler Resmî Gazete’deki tebliğlere dayanır; değişirse Ayarlar sayfasından düzeltebilirsin.</div></div>`;
+const kal=Math.max(0,12*p.min-a.slice(0,S.m).reduce((s,x)=>s+x.hy,0)),az=Math.max(0,Math.min(.15*r.brut,kal)),or=S.hayatO/100;
+const hs=`<div class="card"><h3>Hayat sigortası vergi indirimi (${S.year})</h3>
+<div class="g3"><div class="bx"><small>İndirilen prim</small><b>${f(r.hy)} ₺</b></div><div class="bx"><small>Dilim</small><b>%${r.rate*100}</b></div><div class="bx net"><small>Vergi avantajı</small><b>+${f(r.hv)} ₺</b></div></div>
+<div class="row" style="margin-top:6px"><span>${MA[S.m]} brüt ücretin %15’i</span><b>${f(.15*r.brut)} ₺</b></div><div class="row"><span>Kalan yıllık sınır</span><b>${f(kal)} ₺</b></div>
+<div class="row"><span>Bu ay indirilebilecek azami tutar</span><b>${f(az)} ₺</b></div><div class="row"><span>Bunun için ödenecek prim (%${S.hayatO} oranla)</span><b>${f(az/or)} ₺</b></div>
+<div class="row"><span>Azami durumda tahmini avantaj</span><b class="pos">+${f(az*r.rate)} ₺</b></div><div class="row"><b>${S.year} toplam avantaj</b><b class="pos">+${f(TOT(a,"hv"))} ₺</b></div>
+${S.hayatK?`<div class="row"><span>Maaştan kesilen prim (net’ten düşer)</span><b class="neg">−${f(r.hk)} ₺</b></div>`:""}
+<div class="mu" style="margin-top:6px">Avantaj, indirilen primin o ay bulunduğun dilim oranıyla çarpılmasıdır ve net maaşa dahildir. Ay içinde dilim değişirse etkin oran farklı çıkabilir.</div></div>
+${I>0?`<div class="card sc"><h3>Aylık hayat sigortası tablosu</h3><table><thead><tr><th>Ay</th><th>Brüt</th><th>%15 sınır</th><th>İndirilen</th><th>Dilim</th><th>Avantaj</th></tr></thead><tbody>
+${a.map((x,i)=>`<tr onclick="S.m=${i};sv();R()" style="${i==S.m?"background:var(--ac2)":""}"><td>${MA[i]}</td><td>${f(x.brut)}</td><td>${f(.15*x.brut)}</td><td>${f(x.hy)}</td><td>%${x.rate*100}</td><td><b>${f(x.hv)}</b></td></tr>`).join("")}</tbody>
+<tfoot><tr><td>Toplam</td><td></td><td></td><td>${f(TOT(a,"hy"))}</td><td></td><td>${f(TOT(a,"hv"))}</td></tr></tfoot></table></div>`:'<div class="mu" style="text-align:center;padding:8px">Aylık prim girince ay ay avantaj tablosu görünür.</div>'}`;
+return mchips()+bt+pos+hs.split('<div class="g3">')[0]+HC+hs.slice(hs.indexOf('<div class="g3">'))+mt+info}
+function go2(){}
+function setAt(k){S.at=k;sv();R()}
+function setGb(k,f2,v){S.gb=S.gb||{};const o=S.gb[k]=S.gb[k]||{};if(String(v).trim()==="")delete o[f2];else o[f2]=num(v);sv();R()}
+function hedefHours(T,m,k){const rec={id:-1,d:S.year+"-"+String(m+1).padStart(2,"0")+"-15",h:0,k,sb:0,n:"",t:"x"};S.ot.push(rec);let lo=0,hi=800;try{for(let i=0;i<50;i++){const mid=(lo+hi)/2;rec.h=mid;calc()[m].net<T?lo=mid:hi=mid}}finally{S.ot.pop()}return(lo+hi)/2}
+function addBorc(){const t=num($("#bt").value),n=Math.round(num($("#bn").value));if(!t||!n)return toast("Taksit tutarı ve sayısı gerekli.");S.borc.push({id:Date.now(),ad:$("#ba").value||"Avans",t,n,y:+$("#by").value,m:+$("#bm").value});sv();R()}
+function delBorc(id){const k="b"+id;if(pdel==k){S.borc=S.borc.filter(x=>x.id!=id);pdel=null;sv();R();return}pdel=k;R();setTimeout(()=>{if(pdel==k){pdel=null;R()}},4000)}
+function pEng(i,v){const y=S.year;S.params[y]=S.params[y]||JSON.parse(JSON.stringify(BASE[y]));stU(S.params[y],"eng");if(!S.params[y].eng)S.params[y].eng=BASE[y].eng.slice();S.params[y].eng[i]=v;sv();R()}
+function babalik(){const d=$("#bd").value;if(!d)return toast("Tarih seç.");S.lv.push({id:Date.now(),tip:"mazeret",d,g:10,s:0,td:"ayakta",n:"Babalık izni"});sv();toast("İzin kaydı eklendi")}
+function setDg(k,v){S.dg[k]=v;sv();R()}
+function cp(t){const o=$("#out");if(o){o.value=t;o.style.display="block"}try{navigator.clipboard.writeText(t).then(()=>toast("Kopyalandı"),()=>toast("Metin aşağıda, seçip kopyala"))}catch(e){toast("Metin aşağıda, seçip kopyala")}}
+function cpBk(){const c=Object.assign({},S);delete c.pin;S.lastBk=Date.now();sv();cp(JSON.stringify(c))}
+function impBk(){try{const j=JSON.parse($("#bk2").value),pin=S.pin;S=Object.assign({},DEF,j);S.pin=pin;sv();toast("Yedek yüklendi");R()}catch(e){toast("Geçersiz yedek")}}
+function sumText(a,m){const r=a[m];return "Maaş özeti · "+MA[m]+" "+S.year+"\nBrüt: "+f(r.brut)+" ₺\nSGK+işsizlik: "+f(r.sgk+r.iss)+" ₺\nGelir vergisi: "+f(r.gv)+" ₺\nDamga vergisi: "+f(r.dv)+" ₺"+(r.otB?"\nMesai (brüt): "+f(r.otB)+" ₺ ("+r.otH+" sa)":"")+(r.ik?"\nİkramiye (brüt): "+f(r.ik)+" ₺":"")+(r.od?"\nSGK rapor ödeneği: "+f(r.od)+" ₺":"")+"\nNET: "+f(r.net)+" ₺"}
+function shareSum(){const t=sumText(calc(),S.m);if(navigator.share)navigator.share({text:t}).catch(()=>cp(t));else cp(t)}
+function csvYear(){const c=x=>x.toFixed(2).replace(".",","),a=calc();cp(["Ay;Brüt;SGK+işsizlik;Gelir vergisi;Damga;Mesai;İkramiye;Net"].concat(a.map((r,i)=>[MA[i],r.brut,r.sgk+r.iss,r.gv,r.dv,r.otB,r.ik,r.net].map((v,j)=>j?c(v):v).join(";"))).join("\n"))}
+function setPin(){const a=$("#pn1").value,b=$("#pn2").value;if(!/^\d{4,6}$/.test(a))return toast("PIN 4–6 rakam olmalı.");if(a!==b)return toast("PIN’ler aynı değil.");S.pin=a;sv();toast("PIN kaydedildi");R()}
+function rmPin(){if($("#pc").value!==S.pin)return toast("PIN yanlış.");S.pin="";sv();toast("PIN kaldırıldı");R()}
+function unlock(){if($("#pn").value===S.pin){locked=false;R()}else toast("Yanlış PIN")}
+function nudge(){const has=S.ot.length||S.ek.length||S.lv.length||(S.zam||[]).length||S.borc.length,d=(Date.now()-(S.lastBk||0))/864e5;return has&&d>30?`<div class="card" style="border-color:var(--ac)"><b>Yedek al</b><div class="mu">${S.lastBk?"Son yedek "+Math.floor(d)+" gün önce. ":"Henüz yedek almadın. "}Veriler yalnızca bu tarayıcıda durur.</div><button class="sec" style="margin-top:8px;width:100%" onclick="S.at='yedek';go(7)">Yedekleme sayfasına git</button></div>`:""}
+const AT=[["bordro","Bordro kontrol"],["guncel","Veri güncelliği"],["hedef","Hedef net"],["borc","Avans/taksit"],["bes","BES"],["engelli","Engelli"],["issiz","İşsizlik"],["dogum","Doğum/babalık"],["grafik","Grafik"],["yedek","Yedek/paylaş"],["kilit","PIN kilidi"]];
+const SRCL=[["gib.gov.tr","GİB (vergi tebliğleri)"],["sgk.gov.tr","SGK"],["resmigazete.gov.tr","Resmî Gazete"],["csgb.gov.tr","Çalışma Bakanlığı"],["mevzuat.gov.tr","Mevzuat"],["iskur.gov.tr","İŞKUR"],["hmb.gov.tr","Hazine ve Maliye"]];
+let aiRes=null;
+function aiClean(r){const n=x=>{x=Number(x);return isFinite(x)&&x>0?x:null},o={},cur=P(S.year);if(!r||typeof r!="object")return o;
+const m=n(r.asgari_ucret_brut);if(m&&m>cur.min*.5&&m<cur.min*3)o.min=m;const t=n(r.sgk_tavan_aylik);if(t&&o.min?t>o.min*5&&t<o.min*15:t&&t>cur.tavan*.5&&t<cur.tavan*3)o.tavan=t;
+const tr=r.gelir_vergisi_ucret_tarifesi;if(Array.isArray(tr)&&tr.length==5){const b=tr.map((x,i)=>{let q=n(x&&x[1]);if(q>1)q/=100;return[i<4?n(x&&x[0]):1e12,q]});if(b.every(x=>x[0]&&x[1]&&x[1]<1)&&b.every((x,i)=>i==0||(x[0]>b[i-1][0]&&x[1]>b[i-1][1])))o.br=b}
+if(Array.isArray(r.kidem_tavani)&&r.kidem_tavani.length==2){const k=r.kidem_tavani.map(n);if(k.every(x=>x&&x>10000&&x<500000))o.kt=k}
+if(Array.isArray(r.engelli_indirimi)&&r.engelli_indirimi.length==3){const e=r.engelli_indirimi.map(n);if(e.every(x=>x)&&e[0]>e[1]&&e[1]>e[2])o.eng=e}
+o.src=(Array.isArray(r.kaynaklar)?r.kaynaklar:[]).filter(u=>typeof u=="string"&&u.startsWith("https://")).slice(0,6);o.not=String(r.not||"").slice(0,300);o.dur=String(r.durum||"").slice(0,20);return o}
+function aiHTML(o){const p=P(S.year),kt=p.kt||BASE[S.year].kt,eng=p.eng||BASE[S.year].eng,L=[];
+const add=(k,n,cur,nw)=>{if(nw!=null)L.push(`<tr><td>${n}</td><td>${esc(cur)}</td><td><b>${esc(nw)}</b></td></tr>`)};
+add("min","Brüt asgari ücret",f(p.min),o.min&&f(o.min));add("tavan","SGK tavanı",f(p.tavan),o.tavan&&f(o.tavan));add("br","Gelir vergisi tarifesi",p.br.slice(0,4).map(b=>f(b[0]).replace(",00","")+" %"+b[1]*100).join(" · "),o.br&&o.br.slice(0,4).map(b=>f(b[0]).replace(",00","")+" %"+b[1]*100).join(" · "));
+add("kt","Kıdem tavanı",kt.map(f).join(" / "),o.kt&&o.kt.map(f).join(" / "));add("eng","Engelli indirimi",eng.map(f).join(" / "),o.eng&&o.eng.map(f).join(" / "));
+if(!L.length)return'<div class="mu">Güvenilir bir değer bulunamadı. Daha sonra tekrar dene veya resmî kaynaklara bak.</div>';
+return `<div class="card sc"><h3>Bulunan değerler (${esc(o.dur||"durum belirsiz")})</h3><table><thead><tr><th>Kalem</th><th>Uygulamada</th><th>Bulunan</th></tr></thead><tbody>${L.join("")}</tbody></table>${o.not?`<div class="mu" style="margin-top:6px">${esc(o.not)}</div>`:""}
+<div style="margin-top:6px">${o.src.map(u=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace("https://","").slice(0,38))}</a>`).join("")}</div>
+<div class="mu" style="margin-top:6px">Uygulamadan önce kaynakları kontrol et. Web araması hatalı veya eski sonuç getirebilir.</div><button style="margin-top:8px;width:100%" onclick="applyAi()">Bulunan değerleri uygula</button></div>`}
+function applyAi(){const o=aiRes,y=S.year;if(!o)return;S.params[y]=S.params[y]||JSON.parse(JSON.stringify(BASE[y]));const p=S.params[y];p.st=p.st||{};
+if(o.min){p.min=o.min;p.st.min="W"}if(o.tavan){p.tavan=o.tavan;p.st.tavan="W"}if(o.br){p.br=o.br;p.st.br="W"}if(o.kt){p.kt=o.kt;p.st.kt="W"}if(o.eng){p.eng=o.eng;p.st.eng="W"}p.wd=new Date().toLocaleDateString("tr-TR");sv();R();toast("Değerler uygulandı")}
+async function aiCheck(){const o=$("#aiout");o.textContent="Kontrol ediliyor… 30–90 saniye sürebilir.";let sm=null;try{sm=window.claude&&await claude.use("sample")}catch(e){}
+if(!sm){o.textContent="Bu özellik yalnızca Claude içinde açılan sayfada çalışır.";return}
+const y=S.year,pr="Bugün "+new Date().toLocaleDateString("tr-TR")+". Türkiye’de "+y+" yılı için ücretli (4/a) çalışanlara uygulanan şu resmî değerleri web’de ara; Resmî Gazete, GİB, SGK, Çalışma ve Sosyal Güvenlik Bakanlığı, Hazine ve Maliye Bakanlığı gibi resmî kaynaklara öncelik ver: (1) aylık brüt asgari ücret, (2) SGK prime esas kazanç aylık üst sınırı, (3) ücret gelirleri gelir vergisi tarifesi (5 dilim: üst sınırlar ve oranlar), (4) kıdem tazminatı tavanı (ocak-haziran ve temmuz-aralık dönemleri), (5) engellilik indirimi aylık tutarları (1., 2., 3. derece). Yalnızca şu biçimde JSON döndür, başka metin yazma: {\"asgari_ucret_brut\":sayı|null,\"sgk_tavan_aylik\":sayı|null,\"gelir_vergisi_ucret_tarifesi\":[[ust_sinir,oran],[ust_sinir,oran],[ust_sinir,oran],[ust_sinir,oran],[null,oran]],\"kidem_tavani\":[sayı,sayı]|null,\"engelli_indirimi\":[sayı,sayı,sayı]|null,\"kaynaklar\":[\"https://...\"],\"durum\":\"resmi\"|\"tahmini\",\"not\":\"kısa not\"}. Bulamadığın alana null yaz; kesinleşmemiş değerleri durum alanında tahmini diye işaretle; asla uydurma. Sayılar ondalık nokta ile, binlik ayraçsız olsun; oranlar 0,15 gibi ondalık olsun.";
+try{const r=await sm.json(pr,{webSearch:true,modelTier:"default",cache:false});aiRes=aiClean(r);o.innerHTML=aiHTML(aiRes)}catch(e){o.textContent=e&&e.code=="not_granted"?"İzin verilmedi.":"Kontrol yapılamadı ("+((e&&e.code)||"hata")+"). Daha sonra tekrar dene."}}
+const ARAC={
+guncel(a){const y=S.year,p=P(y),st=p.st||{},kt=p.kt||BASE[y].kt,eng=p.eng||BASE[y].eng;
+const chip=k=>{const v=st[k]||"R",m={R:["Resmî","var(--gr)"],T:["Hesaplanmış · tebliğ bekleniyor","var(--am)"],D:["Önceki değer · güncellenecek","var(--am)"],U:["Elle girdin","var(--bl)"],W:["Web’den kontrol edildi","var(--gr)"]}[v]||["?","var(--mu)"];return `<span class="tag" style="background:color-mix(in srgb,${m[1]} 18%,transparent);color:${m[1]};white-space:nowrap">${m[0]}</span>`};
+const row=(k,n,v,src)=>`<div class="it" style="align-items:flex-start"><div style="flex:1;min-width:150px"><b>${n}</b><div class="mu">${v}</div><div class="mu">Kaynak: ${src}</div></div>${chip(k)}</div>`;
+return `<div class="card"><h3>${y} veri durumu</h3><div class="mu">Veri sürümü: ${DATAV}${p.wd?" · son web kontrolü: "+p.wd:""}</div>
+${row("min","Brüt asgari ücret",f(p.min)+" ₺ (net "+f(p.min*.85)+" ₺)","ÇSGB · Asgari Ücret Tespit Komisyonu Kararı")}
+${row("tavan","SGK prim tavanı",f(p.tavan)+" ₺ (asgari ücretin 9 katı)","SGK Genelgesi · 5510 md. 82")}
+${row("br","Gelir vergisi tarifesi",p.br.slice(0,4).map(b=>f(b[0]).replace(",00","")+" ₺ → %"+b[1]*100).join(" · "),"GİB · Gelir Vergisi Genel Tebliği")}
+${row("eng","Engellilik indirimi (1/2/3. derece)",eng.map(f).join(" / ")+" ₺","GİB · Gelir Vergisi Genel Tebliği")}
+${row("kt","Kıdem tazminatı tavanı",kt.map(f).join(" / ")+" ₺","Hazine ve Maliye · Mali ve Sosyal Haklar Genelgesi")}
+${row("dv","Damga vergisi","binde 7,59","488 sayılı Damga Vergisi Kanunu")}
+<div class="it"><div><b>Resmî tatil ve bayramlar</b><div class="mu">2025–2027 tanımlı; 2028 ve sonrası için güncelleme gerekir</div></div><span class="tag">Diyanet takvimi</span></div></div>
+<div class="card"><h3>Claude ile web’den kontrol et</h3><div class="mu">Güncel değerleri resmî kaynaklarda arar ve karşılaştırma tablosu gösterir. Sen onaylamadan hiçbir değer değişmez.</div><button style="margin-top:8px;width:100%" onclick="aiCheck()">${y} değerlerini kontrol et</button><div id="aiout" style="margin-top:8px"></div></div>
+<div class="card"><h3>Resmî kaynaklar</h3>${SRCL.map(([u,n])=>`<a class="lk" href="https://www.${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div>
+<div class="card"><h3>Ne zaman güncellenir?</h3><div class="row"><span>Asgari ücret</span><b>Aralık sonu</b></div><div class="row"><span>Gelir vergisi dilimleri</span><b>Aralık sonu (tebliğ)</b></div><div class="row"><span>Engelli indirimi</span><b>Aralık sonu (tebliğ)</b></div><div class="row"><span>SGK taban/tavan</span><b>Ocak</b></div><div class="row"><span>Kıdem tazminatı tavanı</span><b>Ocak ve Temmuz</b></div><div class="row"><span>Bayram tarihleri</span><b>Yıllık (Diyanet)</b></div><div class="mu" style="margin-top:6px">Tarifeler 1 Ocak’ta yürürlüğe girer; tebliğ yayımlanınca yukarıdaki kontrolü çalıştır veya değerleri Ayarlar’dan düzelt.</div></div>`},
+
+bordro(a){const r=a[S.m],key=S.year+"-"+(S.m+1),g=(S.gb||{})[key]||{},rows=[["Brüt ücret","brut",r.brut,"Fark: mesai, ikramiye, ek ödeme, zam veya izin/rapor gün sayısı farkı olabilir."],["SGK + işsizlik","sgk",r.sgk+r.iss,"Fark: prim günü, SGK tavanı veya brüt farkından olabilir."],["Gelir vergisi","gv",r.gv,"Fark: önceki ayların kümülatif matrahı, işyeri değişikliği, engelli/hayat sigortası indirimi nedeniyle olabilir."],["Damga vergisi","dv",r.dv,"Fark genelde brüt farkından gelir."],["Net ele geçen","net",r.net,"Net fark: yukarıdaki kalemlerin toplamı ve avans/ek ödemelerden olabilir."]];
+const diff=rows.filter(x=>g[x[1]]!=null&&Math.abs(g[x[1]]-x[2])>=1);
+return mchips()+`<div class="card sc"><h3>${MA[S.m]} ${S.year} bordro kontrolü</h3><div class="mu" style="margin-bottom:6px">Bordrondaki tutarları gir; uygulamanın hesabıyla farkı gör. Boş bıraktığın kalem karşılaştırılmaz.</div><table><thead><tr><th>Kalem</th><th>Bordro</th><th>Hesap</th><th>Fark</th></tr></thead><tbody>
+${rows.map(x=>{const v=g[x[1]],d=v!=null?v-x[2]:null;return `<tr><td>${x[0]}</td><td><input inputmode="decimal" style="width:100px;text-align:right" value="${v!=null?d2(v):""}" onchange="setGb('${key}','${x[1]}',this.value)"></td><td>${f(x[2])}</td><td class="${d==null?"":Math.abs(d)<1?"pos":"neg"}">${d==null?"—":Math.abs(d)<1?"✓":(d>0?"+":"−")+f(Math.abs(d))}</td></tr>`}).join("")}</tbody></table></div>
+${diff.length?`<div class="card"><h3>Fark bulunan kalemler</h3>${diff.map(x=>`<div style="margin-bottom:8px"><b>${x[0]}</b>: bordro ${f(g[x[1]])} ₺, hesap ${f(x[2])} ₺<div class="mu">${x[3]}</div></div>`).join("")}<div class="mu">Fark sürerse bordronu işveren veya muhasebeyle karşılaştır.</div></div>`:(rows.some(x=>g[x[1]]!=null)?'<div class="card"><b class="pos">✓ Girdiğin kalemler hesapla uyuşuyor.</b></div>':"")}`},
+hedef(a){const T=S.hdn||0,pi=Math.min(S.hdi||0,S.pz.length-1),k=1+S.pz[pi][1]/100,r=a[S.m];let res="";
+if(T>0){if(r.net>=T)res=`<div class="mu">${MA[S.m]} neti (${f(r.net)} ₺) zaten hedefin üstünde.</div>`;else{const hh=hedefHours(T,S.m,k);res=hh>=799?'<div class="mu">Bu hedefe mesaiyle ulaşılamıyor.</div>':`<div class="g3"><div class="bx"><small>Ek mesai</small><b>${d2(Math.round(hh*100)/100)} sa</b></div><div class="bx"><small>Ek brüt</small><b>${f(hh*k*r.base/S.bolen)} ₺</b></div><div class="bx net"><small>Hedef net</small><b>${f(T)} ₺</b></div></div><div class="row" style="margin-top:6px"><span>Mevcut net (${MA[S.m]})</span><b>${f(r.net)} ₺</b></div><div class="row"><span>Günde 2 saatle</span><b>${Math.ceil(hh/2)} gün</b></div>`}}
+return mchips()+`<div class="card"><h3>Hedef net maaş</h3><div class="g2"><div><label>İstenen net (₺)</label><input inputmode="decimal" value="${T?d2(T):""}" placeholder="60000" onchange="S.hdn=num(this.value);sv();R()"></div><div><label>Mesai türü</label><select onchange="S.hdi=+this.selectedIndex;sv();R()">${S.pz.map((q,i)=>`<option ${i==pi?"selected":""}>${esc(q[0])} %${d2(q[1])}</option>`).join("")}</select></div></div><div style="margin-top:8px">${res}</div><div class="mu" style="margin-top:6px">Mevcut kayıtlarına ek olarak kaç saat mesai gerektiğini, o ayın vergi diliminden hesaplar.</div></div>`},
+borc(a){const t=new Date().getFullYear();return `<div class="card"><h3>Avans / borç / taksit ekle</h3><div class="g2"><div><label>Ad</label><input id="ba" placeholder="Avans, kredi…"></div><div><label>Aylık taksit (₺)</label><input id="bt" inputmode="decimal"></div></div>
+<div class="g3"><div><label>Taksit sayısı</label><input id="bn" inputmode="decimal" value="1"></div><div><label>Başlangıç ayı</label><select id="bm">${MA.map((n,i)=>`<option value="${i+1}" ${i==S.m?"selected":""}>${n}</option>`).join("")}</select></div><div><label>Yıl</label><select id="by">${Object.keys(BASE).map(y=>`<option ${y==S.year?"selected":""}>${y}</option>`).join("")}</select></div></div>
+<button style="margin-top:8px;width:100%" onclick="addBorc()">Ekle</button><div class="mu" style="margin-top:6px">Taksitler her ay net maaştan otomatik düşer.</div></div>
+<div class="card"><h3>Kayıtlar</h3>${S.borc.map(b=>{const c=(S.year*12+S.m)-(b.y*12+b.m-1),paid=Math.max(0,Math.min(b.n,c+1)),kal=b.n-paid;return `<div class="it"><div><b>${esc(b.ad)}</b> <span class="tag">${b.n} taksit</span><div class="mu">${MA[b.m-1]} ${b.y} başlangıç · ${f(b.t)} ₺/ay</div><div class="mu">${MA[S.m]} sonu: ${paid} ödendi · <b>${kal} kaldı (${f(kal*b.t)} ₺)</b></div></div><button class="x" onclick="delBorc(${b.id})">${pdel=="b"+b.id?"Sil?":"✕"}</button></div>`}).join("")||'<div class="mu">Kayıt yok.</div>'}</div>`},
+bes(a){const p=P(S.year),dk=Math.min(S.bes||0,p.min)*.2;return `<div class="card"><h3>BES katkı payı</h3><label>Aylık katkı payı (₺)</label><input inputmode="decimal" value="${S.bes?d2(S.bes):""}" placeholder="0" onchange="S.bes=num(this.value);sv();R()">
+<label style="margin-top:8px"><input type="checkbox" style="width:auto" ${S.besK?"checked":""} onchange="S.besK=this.checked;sv();R()"> Katkı payı maaşımdan kesiliyor (net’ten düşer)</label></div>
+<div class="card"><h3>Devlet katkısı (%20)</h3><div class="g3"><div class="bx"><small>Aylık katkı payı</small><b>${f(S.bes||0)}</b></div><div class="bx net"><small>Aylık devlet katkısı</small><b>${f(dk)}</b></div><div class="bx"><small>Yıllık toplam</small><b>${f((S.bes||0)*12+dk*12)}</b></div></div>
+<div class="row" style="margin-top:6px"><span>Yıllık devlet katkısı</span><b class="pos">+${f(dk*12)} ₺</b></div><div class="mu" style="margin-top:6px">Devlet katkısı katkı payının %20’sidir ve yıllık brüt asgari ücret tutarıyla sınırlıdır. Ücretlilerde BES katkı payı gelir vergisi matrahından düşülmez; devlet katkısı BES hesabına yatar, net maaşa eklenmez. Sağlık sigortası primi vergi indirimi Vergi sayfasındadır.</div></div>`},
+engelli(a){const p=P(S.year),am=p.eng||BASE[S.year].eng,r=a[S.m],w=calc({noEng:1})[S.m],yr=TOT(a,"net")-TOT(calc({noEng:1}),"net");
+return `<div class="card"><h3>Engelli vergi indirimi</h3><label>Engellik derecesi</label><select onchange="S.eng=+this.value;sv();R()"><option value="0" ${S.eng==0?"selected":""}>Yok</option><option value="1" ${S.eng==1?"selected":""}>1. derece (%80+)</option><option value="2" ${S.eng==2?"selected":""}>2. derece (%60–79)</option><option value="3" ${S.eng==3?"selected":""}>3. derece (%40–59)</option></select>
+<label>${S.year} aylık indirim tutarları (1 / 2 / 3. derece)</label><div class="g3">${am.map((x,i)=>`<input inputmode="decimal" value="${d2(x)}" onchange="pEng(${i},num(this.value))">`).join("")}</div>
+${S.eng>0?`<div class="g3" style="margin-top:8px"><div class="bx"><small>Matrahtan düşen</small><b>${f(am[S.eng-1])}</b></div><div class="bx net"><small>${MA[S.m]} net artışı</small><b>+${f(r.net-w.net)}</b></div><div class="bx"><small>${S.year} toplam</small><b>+${f(yr)}</b></div></div>`:'<div class="mu" style="margin-top:6px">Derece seçince indirim otomatik matrahtan düşülür.</div>'}
+<div class="mu" style="margin-top:6px">İndirim, aylık gelir vergisi matrahından düşülür; net kazanç bulunduğun dilim oranına bağlıdır. Sağlık kurulu raporu ve GİB onayı gerekir. 2026 tutarları 332 Seri No’lu tebliğdendir.</div></div>`},
+issiz(a){const p=P(S.year),ort=S.iso>0?S.iso:baseOf(S.m),pg=S.isg||1080,gun=pg>=1080?300:pg>=900?240:pg>=600?180:0,gd=ort/30*.4,ay=Math.min(gd*30,p.min*.8),net=ay*(1-p.dv),bad=["istifa","hakliisv"].includes(S.fesih);
+return `<div class="card"><h3>İşsizlik ödeneği</h3><div class="g2"><div><label>Son 3 yıl işsizlik sigortası prim günü</label><input inputmode="decimal" value="${pg}" onchange="S.isg=Math.round(num(this.value));sv();R()"></div><div><label>Son 4 ay ort. aylık brüt (₺)</label><input inputmode="decimal" value="${S.iso?d2(S.iso):""}" placeholder="${d2(Math.round(baseOf(S.m)*100)/100)}" onchange="S.iso=num(this.value);sv();R()"></div></div>
+${gun?`<div class="g3" style="margin-top:8px"><div class="bx"><small>Aylık ödenek (net)</small><b>${f(net)}</b></div><div class="bx"><small>Süre</small><b>${gun} gün</b></div><div class="bx net"><small>Toplam (net)</small><b>${f(net*gun/30)}</b></div></div>`:'<div class="mu" style="margin-top:8px;color:var(--rd)">600 günden az primle ödenek hakkı doğmaz.</div>'}
+${bad?'<div class="mu" style="margin-top:6px;color:var(--rd)">Seçili ayrılış nedeninde (istifa/işverenin haklı feshi) işsizlik ödeneği genelde verilmez.</div>':""}
+<div class="mu" style="margin-top:6px">Günlük brüt kazancın %40’ı, üst sınır brüt asgari ücretin %80’i (${f(p.min*.8)} ₺); damga vergisi (binde 7,59) kesilir. Şartlar: son 120 gün çalışma, son 3 yılda en az 600 gün prim, kendi kusuru olmadan işsiz kalma ve 30 gün içinde İŞKUR’a başvuru. 600/900/1080 gün prim için 180/240/300 gün ödenir.</div></div>`},
+dogum(a){const D=S.dg,ond=(D.ond!=null?D.ond:8)+(D.coklu?2:0),snd=D.snd!=null?D.snd:16,gk=gkOf(baseOf(S.m)),gd=gk*2/3,nm=a[S.m].net/30;let res="";
+if(D.d){const dt=Date.parse(D.d+"T00:00:00Z"),fm=t=>{const x=new Date(t);return String(x.getUTCDate()).padStart(2,"0")+"."+String(x.getUTCMonth()+1).padStart(2,"0")+"."+x.getUTCFullYear()},gun=(ond+snd)*7;res=`<div class="row"><span>İzin başlangıcı</span><b>${fm(dt-ond*7*864e5)}</b></div><div class="row"><span>İzin bitişi</span><b>${fm(dt+snd*7*864e5-864e5)}</b></div><div class="row"><span>Toplam süre</span><b>${ond+snd} hafta (${gun} gün)</b></div>
+<div class="row"><span>SGK günlük ödenek (2/3)</span><b>${f(gd)} ₺</b></div><div class="row"><b>Toplam ödenek</b><b class="pos">${f(gd*gun)} ₺</b></div><div class="row"><span>Normal net maaşa göre fark</span><b class="neg">−${f(Math.max(0,nm*gun-gd*gun))} ₺</b></div>`}
+return `<div class="card"><h3>Doğum izni</h3><div class="g3"><div><label>Tahmini doğum</label><input type="date" value="${D.d||""}" onchange="setDg('d',this.value)"></div><div><label>Öncesi (hafta)</label><input inputmode="decimal" value="${D.ond!=null?D.ond:8}" onchange="setDg('ond',num(this.value))"></div><div><label>Sonrası (hafta)</label><input inputmode="decimal" value="${D.snd!=null?D.snd:16}" onchange="setDg('snd',num(this.value))"></div></div>
+<label style="margin-top:6px"><input type="checkbox" style="width:auto" ${D.coklu?"checked":""} onchange="setDg('coklu',this.checked)"> Çoğul gebelik (+2 hafta öncesi)</label><div style="margin-top:8px">${res||'<div class="mu">Tahmini doğum tarihini girince izin dönemi ve ödenek hesaplanır.</div>'}</div>
+<div class="mu" style="margin-top:6px">Doğum izni 8 hafta öncesi + 16 hafta sonrası olarak düzenlendi (Nisan 2026). İzin boyunca işyeri maaş ödemez; SGK günlük kazancın 2/3’ü kadar geçici iş göremezlik ödeneği verir (vergi/SGK kesintisi yok). Yeni düzenlemedeki ödenek kapsamını ve yürürlük tarihini SGK’dan teyit et.</div></div>
+<div class="card"><h3>Babalık izni</h3><div class="mu">Özel sektörde 10 gün ücretli izin (maaş kesilmez, yıllık izinden düşmez).</div><div class="g2" style="margin-top:8px"><input id="bd" type="date"><button onclick="babalik()">İzin olarak ekle</button></div></div>`},
+grafik(a){const M={net:["Net",x=>x.net],brut:["Brüt",x=>x.brut],vergi:["Vergi (GV+damga)",x=>x.gv+x.dv],mesai:["Mesai (brüt)",x=>x.otB],kes:["Toplam kesinti",x=>x.brut-x.net]},k=M[S.gm]?S.gm:"net",v=a.map(M[k][1]),mx=Math.max(...v,1),mb=Math.max(...a.map(x=>x.brut),1),W=300,H=110,pt=(i,y)=>`${10+i*(W-20)/11},${H-10-(y/mb)*(H-20)}`,vy=TOT(a,"gv")+TOT(a,"dv"),by=TOT(a,"brut")||1;
+return `<div class="card"><h3>${S.year} brüt ve net</h3><svg viewBox="0 0 300 110" style="width:100%"><polyline fill="none" stroke="var(--mu)" stroke-width="2" points="${a.map((x,i)=>pt(i,x.brut)).join(" ")}"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${a.map((x,i)=>pt(i,x.net)).join(" ")}"/></svg>
+<div class="mu"><span style="color:var(--mu)">━</span> Brüt &nbsp; <span style="color:var(--ac)">━</span> Net</div><div class="row" style="margin-top:6px"><span>Yıllık vergi yükü (GV+damga) / brüt</span><b>%${d2(Math.round(vy/by*1000)/10)}</b></div></div>
+<div class="card"><div class="chips">${Object.entries(M).map(([id,m])=>`<button class="chip ${id==k?"on":""}" onclick="S.gm='${id}';sv();R()">${m[0]}</button>`).join("")}</div>${v.map((x,i)=>`<div style="display:flex;align-items:center;gap:8px;margin:5px 0"><span class="mu" style="width:30px">${MA[i].slice(0,3)}</span><div class="bar" style="width:${x/mx*60}%"></div><span class="mu">${f(x)}</span></div>`).join("")}<div class="row"><b>Toplam</b><b>${f(v.reduce((s,x)=>s+x,0))} ₺</b></div></div>`},
+yedek(a){const d=S.lastBk?new Date(S.lastBk).toLocaleDateString("tr-TR"):"yok";return `<div class="card"><h3>Yedekle ve paylaş</h3><div class="mu">Son yedek: ${d}. Veriler yalnızca bu tarayıcıda durur; telefon değişirse yedeğinle taşıyabilirsin.</div>
+<div class="g2" style="margin-top:8px"><button onclick="cpBk()">Yedeği kopyala</button><button class="sec" onclick="shareSum()">${MA[S.m]} özetini paylaş</button></div><button class="sec" style="margin-top:8px;width:100%" onclick="csvYear()">Yıllık tabloyu kopyala (Excel/Sheets)</button>
+<textarea id="out" rows="5" style="display:none;margin-top:8px" readonly onclick="this.select()"></textarea></div>
+<div class="card"><h3>Yedekten yükle</h3><textarea id="bk2" rows="3" placeholder="Yedek metnini buraya yapıştır"></textarea><button class="sec" style="margin-top:8px;width:100%" onclick="impBk()">Yedekten yükle</button></div>
+<div class="card"><h3>PDF</h3><div class="mu">Sayfayı PDF yapmak için artifact menüsündeki “Export → PDF” seçeneğini kullan; yazdırma görünümünde menüler gizlenir.</div></div>`},
+kilit(a){return `<div class="card"><h3>PIN kilidi</h3>${S.pin?`<div class="mu">PIN açık. Uygulama arka plana alınınca veya yeniden açılınca PIN sorar.</div><label>Mevcut PIN</label><input id="pc" type="password" inputmode="numeric"><button class="sec" style="margin-top:8px;width:100%" onclick="rmPin()">PIN’i kaldır</button>`:`<label>Yeni PIN (4–6 rakam)</label><input id="pn1" type="password" inputmode="numeric" maxlength="6"><label>Tekrar</label><input id="pn2" type="password" inputmode="numeric" maxlength="6"><button style="margin-top:8px;width:100%" onclick="setPin()">PIN’i kaydet</button>`}
+<div class="mu" style="margin-top:6px">Bu kilit ekranı başkasından gizler; tarayıcı verisini şifrelemez. PIN yedeğe dahil edilmez.</div></div>`}};
+function tArac(){const a=calc(),sec=S.at||"bordro";return `<div class="chips">${AT.map(([k,n])=>`<button class="chip ${k==sec?"on":""}" onclick="setAt('${k}')">${n}</button>`).join("")}</div>`+(ARAC[sec]||ARAC.bordro)(a)}
+function tAyar(){const p=P(S.year);
+return `<div class="card"><h3>Genel</h3><div class="g2"><div><label>Çalışan statüsü</label><select onchange="S.status=this.value;sv();R()"><option value="normal" ${S.status=="normal"?"selected":""}>Normal (SGK %14 + işsizlik %1)</option><option value="sgdp" ${S.status=="sgdp"?"selected":""}>Emekli (SGDP %7,5)</option></select></div>
+<div><label>İşe başlama ayı</label><select onchange="S.startM=+this.value;S.startY=S.year;sv();R()">${MA.map((n,i)=>`<option value="${i+1}" ${S.startM==i+1?"selected":""}>${n}</option>`).join("")}</select></div></div>
+<div class="g2"><div><label>Saatlik ücret böleni (aylık saat)</label><input inputmode="decimal" value="${S.bolen}" onchange="S.bolen=num(this.value)||225;sv();R()"></div>
+<div><label>Aylık vergi indirimi (engelli vb., ₺)</label><input inputmode="decimal" value="${d2(S.matrahDus)}" onchange="S.matrahDus=num(this.value);sv();R()"></div></div>
+<div class="mu" style="margin-top:6px">Bölen: 30 gün × 7,5 saat = 225 (45 saatlik haftada). Vergi indirimi matrahtan düşülür.</div></div>
+<div class="card"><h3>Mesai türleri ve brüt zammı</h3><div class="mu">Mesai türlerini ve oranlarını Mesai sekmesinden, brüt maaş zammını Maaş sekmesinden düzenleyebilirsin.</div><div class="g2" style="margin-top:8px"><button class="sec" onclick="go(1)">Mesai</button><button class="sec" onclick="go(0)">Maaş</button></div></div>
+<div class="card"><h3>${S.year} parametreleri ${isDraft(S.year)?'<span class="tag">kısmen tahmini</span>':""}</h3>
+${isDraft(S.year)?'<div class="mu" style="margin-bottom:6px">Bazı değerler henüz resmî tebliğle yayımlanmadı. Durum için Araçlar → Veri güncelliği bölümüne bak; değerleri buradan elle de düzeltebilirsin.</div>':""}
+<div class="g2"><div><label>Brüt asgari ücret</label><input inputmode="decimal" value="${d2(p.min)}" onchange="pp('min',num(this.value))"></div>
+<div><label>SGK tavanı (aylık)</label><input inputmode="decimal" value="${d2(p.tavan)}" onchange="pp('tavan',num(this.value))"></div></div>
+<div class="g2"><div><label>Kıdem tavanı Oca–Haz (₺)</label><input inputmode="decimal" value="${d2((p.kt||BASE[S.year].kt)[0])}" onchange="pk(0,num(this.value))"></div><div><label>Kıdem tavanı Tem–Ara (₺)</label><input inputmode="decimal" value="${d2((p.kt||BASE[S.year].kt)[1])}" onchange="pk(1,num(this.value))"></div></div>
+<label>Damga vergisi oranı</label><input inputmode="decimal" value="${d2(p.dv)}" onchange="pp('dv',num(this.value))">
+<label>Gelir vergisi dilimleri (üst sınır ₺ — oran %)</label>
+${p.br.map((b,i)=>`<div class="g2" style="margin-bottom:6px">${i<p.br.length-1?`<input inputmode="decimal" value="${d2(b[0])}" onchange="pb(${i},0,num(this.value))">`:'<input value="Üzeri" disabled>'}<input inputmode="decimal" value="${d2(b[1]*100)}" onchange="pb(${i},1,num(this.value)/100)"></div>`).join("")}
+<button class="sec" onclick="delete S.params[S.year];sv();R()">Varsayılana dön</button></div>
+<div class="card"><h3>Yedek ve tema</h3><button class="sec" style="width:100%" onclick="S.at='yedek';go(7)">Yedekleme sayfası</button><button class="sec" style="margin-top:8px;width:100%" onclick="th()">Tema: açık/koyu</button></div>
+<div class="mu" style="padding:0 4px 10px">Kümülatif gelir vergisi, asgari ücret istisnası ve damga istisnası mevcut mevzuat mantığıyla hesaplanır. 2026 değerleri Resmî Gazete’deki tebliğe göredir; sonuçlar tahminidir, bordronla farklı çıkarsa parametreleri kontrol et. Maaşın üzerinde işveren teşvikleri ve özel durumlar hesaba katılmaz.</div>`}
+function pp(k,v){const y=S.year;S.params[y]=S.params[y]||JSON.parse(JSON.stringify(BASE[y]));stU(S.params[y],k);S.params[y][k]=v;sv();R()}
+function pk(i,v){const y=S.year;S.params[y]=S.params[y]||JSON.parse(JSON.stringify(BASE[y]));stU(S.params[y],"kt");if(!S.params[y].kt)S.params[y].kt=BASE[y].kt.slice();S.params[y].kt[i]=v;sv();R()}
+function pb(i,j,v){const y=S.year;S.params[y]=S.params[y]||JSON.parse(JSON.stringify(BASE[y]));stU(S.params[y],"br");S.params[y].br[i][j]=v;sv();R()}
+function th(){const r=document.documentElement,d=r.dataset.theme;r.dataset.theme=d=="dark"?"light":"dark"}
+const TABS=[["💵","Maaş",tMaas],["⏱️","Mesai",tMesai],["🏖️","İzin/Rapor",tIzin],["➕","Ek/Kesinti",tEk],["📅","Yıllık",tYil],["🏛️","Vergi",tVergi],["🧾","Tazminat",tTaz],["🧰","Araçlar",tArac],["⚙️","Ayarlar",tAyar],["🏠","Ana ekran",tHome]];
+const TC=[["#0f7b6c","#3cc5b0"],["#7c3aed","#a78bfa"],["#e8710a","#fb9a3c"],["#2563eb","#6ea0ff"],["#0891b2","#22d3ee"],["#db2777","#f472b6"],["#4f46e5","#818cf8"],["#059669","#34d399"],["#475569","#94a3b8"],["#0284c7","#7dd3fc"]];
+const HID=[0,1,2,3,4,5,6,7,8];let fabOpen=false;
+function fab(){fabOpen=!fabOpen;R()}
+function quick(k){fabOpen=false;const n=new Date(),t=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+if(k=="ot"){if(BASE[n.getFullYear()])S.year=n.getFullYear();S.m=n.getMonth();selDay=t;editOT=null;go(1)}else if(k=="lv"){editLv=null;go(2)}else if(k=="ek")go(3);else if(k=="zam"){go(0);setTimeout(()=>{const e=document.querySelector("#zamc");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth"})},80)}else{S.at="bordro";go(7)}}
+function openAt(k){S.at=k;go(7)}
+function goTo(t,id){S.tab=t;sv();R();scrollTo(0,0);setTimeout(()=>{const e=document.querySelector("#"+id);if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth"})},90)}
+function tHome(){const a=calc(),r=a[S.m],k=v=>Math.round(v).toLocaleString("tr-TR"),st=izinStat(),tz=S.giris?tazCalc(S.m,a):null,nd=x=>d2(Math.round(x*100)/100);
+const M=[[0,"💵","Maaş","#0f766e",k(r.net)+" ₺ net"],[1,"⏱️","Mesai","#7c3aed",nd(r.otH)+" sa"],[2,"🏖️","İzin / Rapor","#c2570c","Kalan "+nd(st.k)+" gün"],[3,"➕","Ek gelir / kesinti","#2563eb",S.ek.length+" kalem"],[4,"📅","Yıllık tablo","#0e7490",k(TOT(a,"net"))+" ₺ net"],[5,"🏛️","Vergi","#be185d","%"+r.rate*100+" dilim"],[6,"🧾","Tazminat","#4338ca",tz?k(tz.tn)+" ₺":"Tarih gir"],[7,"🧰","Araçlar","#047857","14 hesaplama"],[8,"⚙️","Ayarlar","#475569","Parametreler"]];
+const C=[["🔁","Netten brüte","Net → brüt","#0369a1","goTo(0,'nbc')"],["📈","Zam hesabı","Zam ekle","#c2570c","goTo(0,'zamc')"],["🎯","Hedef net","Kaç saat mesai?","#7c3aed","openAt('hedef')"],["🧮","Bordro kontrol","Farkı bul","#047857","openAt('bordro')"],["🛡️","Hayat / sağlık","Vergi avantajı","#be185d","goTo(5,'hsc')"],["♿","Engelli indirimi","Matrah indirimi","#4338ca","openAt('engelli')"],["🏦","BES","Devlet katkısı","#b45309","openAt('bes')"],["💳","Avans / taksit","Net’ten düşer","#be123c","openAt('borc')"],["📄","İşsizlik ödeneği","Ne kadar alırım","#0e7490","openAt('issiz')"],["👶","Doğum / babalık","İzin ve ödenek","#a21caf","openAt('dogum')"],["📊","Grafik","Brüt / net","#15803d","openAt('grafik')"],["🔄","Veri güncelliği","Resmî değerler","#475569","openAt('guncel')"],["💾","Yedek / paylaş","Kopyala, paylaş","#1d4ed8","openAt('yedek')"],["🔒","PIN kilidi","Gizlilik","#334155","openAt('kilit')"]];
+const T=(ic,n,sub,c,fn)=>`<div class="tl" style="--c:${c}" onclick="${fn}"><i>${ic}</i><b>${n}</b><small>${sub}</small></div>`;
+return `${welcome()}${draftBanner()}${nudge()}${mchips()}
+<div class="g3" style="margin-bottom:12px"><div class="bx b"><small>${MA[S.m]} brüt</small><b>${k(r.brut)} ₺</b></div><div class="bx net"><small>Net ele geçen</small><b>${k(r.net)} ₺</b></div><div class="bx k"><small>Kesinti</small><b>${k(r.brut-r.net)} ₺</b></div></div>
+<div class="hh">Bölümler</div><div class="tg">${M.map(m=>T(m[1],m[2],m[4],m[3],"go("+m[0]+")")).join("")}</div>
+<div class="hh">Hesaplamalar</div><div class="tg">${C.map(c=>T(c[0],c[1],c[2],c[3],c[4])).join("")}</div>`}
+function welcome(){if(S.ob)return"";return `<div class="card" style="border-color:var(--ac)"><h3>Hoş geldin 👋</h3><div class="mu" style="margin-bottom:6px">Hesapların doğru çıkması için birkaç bilgi:</div><label>Aylık brüt maaşın (₺)</label><input id="ob1" inputmode="decimal" value="${d2(S.brut)}"><label>İşe giriş tarihin (izin ve tazminat için)</label><input id="ob2" type="date" value="${S.giris||""}"><label><input id="ob3" type="checkbox" style="width:auto" ${S.ik.on?"checked":""}> 3 ayda bir 1 maaş ikramiye alıyorum</label><div class="g2" style="margin-top:8px"><button onclick="finOb(1)">Başla</button><button class="sec" onclick="finOb(0)">Atla</button></div></div>`}
+function finOb(k){if(k){S.brut=num($("#ob1").value)||S.brut;S.giris=$("#ob2").value||S.giris;S.ik.on=!!$("#ob3").checked}S.ob=1;sv();R()}
+function draftBanner(){if(!isDraft(S.year))return"";const nm={min:"asgari ücret",tavan:"SGK tavanı",br:"vergi dilimleri",eng:"engelli indirimi",kt:"kıdem tavanı"},s=P(S.year).st||{},l=Object.keys(nm).filter(k=>s[k]=="T"||s[k]=="D").map(k=>nm[k]).join(", ");return `<div class="card" style="border-color:var(--am)"><b>⚠ ${S.year} parametreleri kısmen tahmini</b><div class="mu">Henüz resmî tebliğ beklenen değerler: ${l||"bazı kalemler"}. Yayımlanınca küçük farklar çıkabilir.</div><button class="sec" style="margin-top:8px;width:100%" onclick="S.at='guncel';go(7)">Veri güncelliğine bak</button></div>`}
+function R(){const rs=document.documentElement.style,c=TC[S.tab]||TC[0];if(rs){rs.setProperty("--tl",c[0]);rs.setProperty("--td",c[1])}
+if(locked){$("#yr").style.display="none";$("#nv").innerHTML="";$("#fab").innerHTML="";$("#v").innerHTML=`<div class="card" style="margin-top:60px;text-align:center"><h3>🔒 Maaş Cebimde</h3><input id="pn" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" style="text-align:center;margin:8px 0" onkeydown="if(event.key==\\'Enter\\')unlock()"><button style="width:100%" onclick="unlock()">Aç</button></div>`;return}
+$("#yr").style.display="";$("#yr").innerHTML=Object.keys(BASE).map(y=>`<option ${y==S.year?"selected":""}>${y}</option>`).join("");
+const NV=[[9,"🏠","Ana ekran"],[0,"💵","Maaş"],[1,"⏱️","Mesai"],[2,"🏖️","İzin"],[4,"📅","Yıllık"]],act=NV.some(n=>n[0]==S.tab)?S.tab:9;
+$("#nv").innerHTML=NV.map(n=>`<button class="${n[0]==act?"on":""}" onclick="go(${n[0]})"><span>${n[1]}</span>${n[2]}</button>`).join("");
+$("#fab").innerHTML=`<div class="fm" style="display:${fabOpen?"flex":"none"}"><button class="sec" onclick="quick('ot')">⏱️ Mesai ekle</button><button class="sec" onclick="quick('lv')">🏖️ İzin / rapor ekle</button><button class="sec" onclick="quick('ek')">➕ Gelir / kesinti</button><button class="sec" onclick="quick('zam')">📈 Zam ekle</button><button class="sec" onclick="quick('bordro')">🧮 Bordro kontrol</button></div><button class="fb" onclick="fab()">${fabOpen?"✕":"＋"}</button>`;
+$("#v").innerHTML=(HID.includes(S.tab)?`<div style="margin-bottom:8px"><button class="chip" onclick="go(9)">‹ Ana ekran</button></div>`:"")+(TABS[S.tab]||TABS[0])[2]()}
+dayCheck();S.tab=9;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(S.pin)locked=true}else fresh()});
+window.addEventListener("storage",e=>{if(e.key=="maas1")fresh()});
+R();
+</script><script>
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+(function(){if(!location.protocol.startsWith("http"))return;
+function ap(j){if(!j)return;for(const y in(j.yillar||{}))BASE[y]=Object.assign({},BASE[y]||{},j.yillar[y]);for(const y in(j.bayram||{})){HD[y]=Object.assign({},HD[y]||{},j.bayram[y].gun||{});if(j.bayram[y].arife)HA[y]=j.bayram[y].arife}if(j.surum)DATAV=j.surum;dayCheck();R()}
+fetch("veri.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j){try{localStorage.setItem("maas_veri",JSON.stringify(j))}catch(e){}ap(j)}}).catch(()=>{try{ap(JSON.parse(localStorage.getItem("maas_veri")||"null"))}catch(e){}})})();
+let dp=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;const b=document.createElement("button");b.id="instb";b.textContent="📲 Uygulamayı yükle";b.style.cssText="position:fixed;left:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:8;box-shadow:0 3px 10px rgba(0,0,0,.3)";b.onclick=()=>{dp.prompt();dp.userChoice.finally(()=>b.remove())};document.body.appendChild(b)});
+addEventListener("appinstalled",()=>{const b=document.getElementById("instb");if(b)b.remove()});
+</script></body></html>

@@ -1,0 +1,31 @@
+MAAŞ CEBİMDE – KURULUM VE GÜNCELLEME
+====================================
+Bu klasör hem telefona yüklenebilir uygulama (PWA) hem de APK için hazırdır.
+Dosyalar: index.html (uygulama), veri.json (yıllık parametreler), sw.js + manifest + simgeler.
+
+ADIM 1 – YAYINLA (bir kez, ücretsiz)
+ Telefonla (öneri): GitHub Pages
+  1. github.com'da ücretsiz hesap aç.
+  2. New repository → adı: KULLANICIADIN.github.io → Public → Create.
+  3. Add file → Upload files → bu klasördeki dosyaların hepsini yükle (.nojekyll hariç) → Commit.
+  4. Add file → Create new file → adı ".nojekyll" (içi boş) → Commit.
+  5. Settings → Pages → Branch: main / (root) → Save. 1-3 dk sonra https://KULLANICIADIN.github.io açılır.
+ Bilgisayarla: Netlify
+  1. Zip'i klasöre çıkar. netlify.com/drop → klasörü sürükle → "claim" ile ücretsiz hesapla sahiplen.
+  2. Güncelleme: sitenin Deploys sayfasındaki alana yeni klasörü sürükle.
+
+ADIM 2 – TELEFONA YÜKLE
+ Android: adresi Chrome'da aç → "📲 Uygulamayı yükle" düğmesi veya ⋮ → Uygulamayı yükle.
+ iPhone: Safari → Paylaş → Ana Ekrana Ekle.
+
+ADIM 3 – APK (isteğe bağlı)
+ pwabuilder.com → adresini yapıştır → Package for stores → Android → Signing key: "New" → indir.
+ İndirdiğin .apk telefona atılıp yüklenir. Anahtar dosyasını ve şifreleri sakla.
+ Üstteki adres çubuğunun kalkması için: paket adını ve SHA-256 değerini
+ assetlinks-ORNEK.json içine yazıp dosyayı siteye /.well-known/assetlinks.json olarak yükle.
+ (Değerleri bana yazarsan dosyayı hazırlarım.)
+
+GÜNCELLEME
+ • Yıl başı vergi/asgari ücret değişimi: sadece veri.json dosyasını yenile (küçük dosya).
+ • Yeni özellik: index.html'i yenile. Uygulama bir sonraki açılışta kendini günceller, APK'yı yeniden üretmen gerekmez.
+ • Veriler telefondaki tarayıcıda durur; telefon değişirse Araçlar → Yedek/paylaş ile yedek al.
